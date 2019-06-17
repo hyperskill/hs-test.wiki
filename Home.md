@@ -1,1 +1,7 @@
-Welcome to the hs-test wiki!
+# hs-test - table of contents
+
+Welcome to the hs-test documentation/tutorial page!
+
+This document is divided into several sections. To view the section, just click on it.
+
+1. About the library and black-box testing.
