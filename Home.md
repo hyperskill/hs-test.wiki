@@ -6,3 +6,4 @@ This document is divided into several sections. To view the section, just click 
 
 1. [About the library and black-box testing.](https://github.com/hyperskill/hs-test/wiki/1.-About)
 2. [Life cycle of running tests](https://github.com/hyperskill/hs-test/wiki/2.-Life-cycle)
+3. Basic setup
