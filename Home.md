@@ -7,3 +7,4 @@ This document is divided into several sections. To view the section, just click 
 1. [About the library and black-box testing.](https://github.com/hyperskill/hs-test/wiki/1.-About)
 2. [Life cycle of running tests](https://github.com/hyperskill/hs-test/wiki/2.-Life-cycle)
 3. [Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/3.-Initial-setup-for-Python)
+4. [Initial setup for Java and Kotlin](https://github.com/hyperskill/hs-test/wiki/4.-Initial-setup-for-Java-and-Kotlin)
