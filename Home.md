@@ -8,4 +8,4 @@ This document is divided into several sections. To view the section, just click 
 2. [Life cycle of running tests](https://github.com/hyperskill/hs-test/wiki/2.-Life-cycle)
 3. [Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/3.-Initial-setup-for-Python)
 4. [Initial setup for Java and Kotlin](https://github.com/hyperskill/hs-test/wiki/4.-Initial-setup-for-Java-and-Kotlin)
-5. [Generating test cases](https://github.com/hyperskill/hs-test/wiki/5.-Generating-test-cases)
+5. [Generating and checking](https://github.com/hyperskill/hs-test/wiki/5.-Generating-and-checking)
