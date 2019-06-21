@@ -10,4 +10,4 @@ This document is divided into several sections. To view the section, just click 
 4. [Initial setup for Java and Kotlin](https://github.com/hyperskill/hs-test/wiki/4.-Initial-setup-for-Java-and-Kotlin)
 5. [Generating and checking](https://github.com/hyperskill/hs-test/wiki/5.-Generating-and-checking)
 6. [Java only features](https://github.com/hyperskill/hs-test/wiki/6.-Java-only-features)
-7. [About different outcomes of testing](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)
+7. [About different outcomes of testing](https://github.com/hyperskill/hs-test/wiki/7.-About-different-outcomes-of-testing)
