@@ -2,7 +2,7 @@
 
 Welcome to the hs-test documentation/tutorial page!
 
-hs-test is a small framework that simplifies testing educational projects for [Hyperskill](hyperskill.org). It is built on top of JUnit. 
+hs-test is a small framework that simplifies testing educational projects for [Hyperskill](https://hyperskill.org). It is built on top of JUnit. 
 
 It is required to use for Hyperskill projects. Main features are:
 
