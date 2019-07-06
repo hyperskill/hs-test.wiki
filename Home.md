@@ -20,4 +20,4 @@ This document is divided into the following sections:
 6. [Java only features](https://github.com/hyperskill/hs-test/wiki/6.-Java-only-features)
 7. [About different outcomes of testing](https://github.com/hyperskill/hs-test/wiki/7.-About-different-outcomes-of-testing)
 8. [Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/8.-Testing-Java-Swing-applications)
-9. 
+9. [Testing Java Spring applications](https://github.com/hyperskill/hs-test/wiki/9.-Testing-Java-Spring-applications)
