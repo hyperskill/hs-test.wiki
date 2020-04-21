@@ -12,12 +12,12 @@ It is required to use for Hyperskill projects. Main features are:
 
 This document is divided into the following sections:
 
-1. [About the library and black-box testing.](https://github.com/hyperskill/hs-test/wiki/1.-About)
-2. [Life cycle of running tests](https://github.com/hyperskill/hs-test/wiki/2.-Life-cycle)
-3. [Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/3.-Initial-setup-for-Python)
-4. [Initial setup for Java and Kotlin](https://github.com/hyperskill/hs-test/wiki/4.-Initial-setup-for-Java-and-Kotlin)
-5. [Generating and checking](https://github.com/hyperskill/hs-test/wiki/5.-Generating-and-checking)
-6. [Different check methods](https://github.com/hyperskill/hs-test/wiki/6.-Different-check-methods)
-7. [About different outcomes of testing](https://github.com/hyperskill/hs-test/wiki/7.-About-different-outcomes-of-testing)
-8. [Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/8.-Testing-Java-Swing-applications)
-9. [Testing Java Spring applications](https://github.com/hyperskill/hs-test/wiki/9.-Testing-Java-Spring-applications)
+1. [About the library and black-box testing.](https://github.com/hyperskill/hs-test/wiki/About)
+2. [Life cycle of running tests](https://github.com/hyperskill/hs-test/wiki/Life-cycle)
+3. [Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Python)
+4. [Initial setup for Java and Kotlin](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Java-and-Kotlin)
+5. [Generating and checking](https://github.com/hyperskill/hs-test/wiki/Generating-and-checking)
+6. [Different check methods](https://github.com/hyperskill/hs-test/wiki/Different-check-methods)
+7. [About different outcomes of testing](https://github.com/hyperskill/hs-test/wiki/Outcomes-of-testing)
+8. [Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)
+9. [Testing Java Spring applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Spring-applications)
