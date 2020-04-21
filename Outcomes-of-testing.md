@@ -17,14 +17,14 @@ Let's consider such a test case - the program must add two numbers located on di
 
 ```java
 import sum.Main;
-import org.hyperskill.hstest.v5.stage.BaseStageTest;
-import org.hyperskill.hstest.v5.testcase.CheckResult;
-import org.hyperskill.hstest.v5.testcase.TestCase;
+import org.hyperskill.hstest.stage.StageTest;
+import org.hyperskill.hstest.testcase.CheckResult;
+import org.hyperskill.hstest.testcase.TestCase;
 
 import java.util.List;
 
 
-public class SumTest extends BaseStageTest<Integer> {
+public class SumTest extends StageTest<Integer> {
     public SumTest() {
         super(Main.class);
     }
@@ -50,18 +50,18 @@ public class SumTest extends BaseStageTest<Integer> {
         try {
              replied = Integer.parseInt(reply.trim());
         } catch (NumberFormatException ex) {
-            return CheckResult.FALSE(
+            return CheckResult.wrong(
                 "Your program didn't output a number!"
             );
         }
 
         if (attach != replied) {
-            return CheckResult.FALSE(
+            return CheckResult.wrong(
                 "You should output a sum of numbers"
             );
         }
 
-        return CheckResult.TRUE;
+        return CheckResult.correct();
     }
 }
 ```
@@ -230,14 +230,14 @@ This outcome appears when the student's program has completed successfully, but 
 Tests look like this:
 ```java
 import sum.Main;
-import org.hyperskill.hstest.v5.stage.BaseStageTest;
-import org.hyperskill.hstest.v5.testcase.CheckResult;
-import org.hyperskill.hstest.v5.testcase.TestCase;
+import org.hyperskill.hstest.stage.StageTest;
+import org.hyperskill.hstest.testcase.CheckResult;
+import org.hyperskill.hstest.testcase.TestCase;
 
 import java.util.List;
 
 
-public class SumTest extends BaseStageTest<Integer> {
+public class SumTest extends StageTest<Integer> {
     public SumTest() {
         super(Main.class);
     }
@@ -261,12 +261,12 @@ public class SumTest extends BaseStageTest<Integer> {
         int replied = Integer.parseInt(reply.trim());
 
         if (attach != replied) {
-            return CheckResult.FALSE(
+            return CheckResult.wrong(
                 "You should output a sum of numbers"
             );
         }
 
-        return CheckResult.TRUE;
+        return CheckResult.correct();
     }
 }
 ```
@@ -290,7 +290,7 @@ int replied;
 try {
     replied = Integer.parseInt(reply.trim());
 } catch (NumberFormatException ex) {
-    return CheckResult.FALSE(
+    return CheckResult.wrong(
         "Your program didn't output a number!"
     );
 }
