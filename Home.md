@@ -12,6 +12,7 @@ It is required to use for Hyperskill projects. Main features are:
 
 This document is divided into the following sections:
 
+0. **[Home](https://github.com/hyperskill/hs-test/wiki)**
 1. **[About](https://github.com/hyperskill/hs-test/wiki/About)**
 2. **[Life cycle](https://github.com/hyperskill/hs-test/wiki/Life-cycle)**
 3. **[Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Python)**
