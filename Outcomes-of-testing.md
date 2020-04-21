@@ -3,10 +3,11 @@
 There are several different outcomes in the `hs-test` library.
 
 1. Wrong Answer
-2. Exception
-3. Error
-4. Fatal Error
-5. Syntax Error (Python) / Compilation Error (Java)
+2. Presentation Error
+3. Exception
+4. Error
+5. Fatal Error
+6. Syntax Error (Python) / Compilation Error (Java)
 
 ### Wrong Answer
 
@@ -106,6 +107,18 @@ You should output a sum of numbers
 ```
 
 So, you may notice that the library automatically calculates how many tests have been passed and which test has not been passed on the account and displays the information about the number of the failed test together with feedback.
+
+### Presentation Error
+
+Presentation error is shown when test expects a certain structure of the output that is not presented.
+
+An example of the feedback can be seen below:
+```
+Presentation error in test #1
+
+The following output contains wrong number of integers (expected to be equal to 5, found 0):
+Hello World
+```
 
 ### Exception
 
