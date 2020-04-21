@@ -6,17 +6,17 @@ Sometimes it is not known in advance what to input to the program. For example, 
 
 Also, the approach to testing the whole output where this output is presented as one big string is very error-prone. The user can write a program in such a way that it will be difficult to divide it into logical parts to be tested.
 
-These two concerns led to creation of a new method in program testing called **dynamic testing**.
+These two concerns led to the creation of a new method in program testing called **dynamic testing**.
 
 Dynamic testing has some benefits over tests with static input:
-1) You are able to test small parts of the output compared to checking whole output. Parsing whole output to determine if the program written correctly may be more error-prone rather than parsing small pieces of the output.
+1) You are able to test small parts of the output compared to checking the whole output. Parsing whole output to determine if the program written correctly may be more error-prone rather than parsing small pieces of the output.
 2) Some programs aren't testable with static input because the input may be dependent on the previous output (for example, Tic-Tac-Toe game).
 
 There are 2 dynamic testing approaches now, **dynamic input** and **dynamic method**. The second is a more developed version of the first, but it is available only for Java library, and for Python library is not yet implemented.
 
 ### Dynamic input
 
-This method is deprecated to use in Java library and recommended to use in Python library.
+This approach is deprecated to use in the Java library and recommended to use in the Python library.
 
 Dynamic input is based on a set of dynamic functions that are called in the process of user program execution. When the user program asks for input and there is no input left, the next dynamic function is called to which the output the program has printed from the previous dynamic function call is passed. Let's see an example:
 
@@ -225,7 +225,7 @@ This approach is recommended for testing with the Java library, but not yet impl
 
 Compared to dynamic functions, dynamic method is more convenient for testing programs. Instead of a lot of dynamic functions, you can perform all the testing inside a single method. 
 
-The most important class in such testing is `TestedProgram`. You need to pass a class to it, the main method of which you want to run, and then call the `.start()` method. The user program will be executed until the first input, and will return the output. Next, you need to use the `.execute(input)` method to continue executing the user program by passing the necessary input. This method will also return output when the user program requests additional input. Let's look at the example, it's similar to the one above, so you can observe similarities:
+The most important class in such testing is `TestedProgram`. You need to pass a class to it, the main method of which you want to run, and then call the `.start()` method. The user program will be executed until the first input and will return the output. Next, you need to use the `.execute(input)` method to continue executing the user program by passing the necessary input. This method will also return output when the user program requests additional input. Let's look at the example, it's similar to the one above, so you can observe similarities:
 
 ```java
 import org.hyperskill.hstest.exception.outcomes.TestPassed;
@@ -327,7 +327,7 @@ public class TestUserProgram extends StageTest<String> {
 }
 ```
 
-If you do not need to use time limit or additional files, you can notice that one `TestCase` object has a lot of redundant additional code and only one lambda function. Such cases can be simplified by using the `@DynamicTestingMethod` annotation. The code inside the method will remain absolutely the same as inside the lambda function. Look at the example below:
+If you do not need to use a time limit or additional files, you can notice that one `TestCase` object has a lot of redundant additional code and only one lambda function. Such cases can be simplified by using the `@DynamicTestingMethod` annotation. The code inside the method will remain absolutely the same as inside the lambda function. Look at the example below:
 
 ```java
 import org.hyperskill.hstest.dynamic.input.DynamicTestingMethod;
