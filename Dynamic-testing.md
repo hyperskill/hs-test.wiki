@@ -2,7 +2,7 @@
 
 Until now, you've been dealing with tests with static input. Static input means that all input is determined before the user program starts. But there are some disadvantages to this approach:
 
-Sometimes it is not known in advance what to input to the program. For example, if the user's program a game, then it should be played depending on what is happening in the game at the moment. For example, playing Tic-Tac-Toe, the computer makes a move that is unknown in advance, and the user must enter the coordinates of an empty cell that is also unknown in advance, especially if you are close to the end of the game.
+Sometimes it is not known in advance what to input to the program. For example, if the user's program is a game, then it should be played depending on what is happening in the game at the moment. For example, playing Tic-Tac-Toe, the computer makes a move that is unknown in advance, and the user must enter the coordinates of an empty cell that is also unknown in advance, especially if you are close to the end of the game.
 
 Also, the approach to testing the whole output where this output is presented as one big string is very error-prone. The user can write a program in such a way that it will be difficult to divide it into logical parts to be tested.
 
