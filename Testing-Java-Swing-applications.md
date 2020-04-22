@@ -35,9 +35,9 @@ The constructor of the test class should look as follows:
 
 ```java
 import editor.TextEditor;
-import org.hyperskill.hstest.v5.stage.SwingTest;
-import org.hyperskill.hstest.v5.testcase.CheckResult;
-import org.hyperskill.hstest.v5.testcase.TestCase;
+import org.hyperskill.hstest.v6.stage.SwingTest;
+import org.hyperskill.hstest.v6.testcase.CheckResult;
+import org.hyperskill.hstest.v6.testcase.TestCase;
 
 public class EditorTest extends SwingTest<Attach> {
     public EditorTest() {
