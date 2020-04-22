@@ -1,6 +1,6 @@
 ### About
 
-In the `hs-test` library, tests are a set of test cases. One test case is an object of the `TestCase` class. The generate method should generate a list of objects of the `TestCase` class and return it.
+In the `hs-test` library, tests are a set of test cases. One test case is an object of the `TestCase` class. The `generate` method should generate a list of objects of the `TestCase` class and return it.
 
 ### TestCase class
 
