@@ -73,7 +73,7 @@ print(int(first) + int(second))
 
 ***
 
-**<u>Note:</u>** these examples use static input. Static input means it's determined before the start of the program, but this method of testing revealed serious weaknesses and limitations for testing complex programs. Use this only to test. Use static input only when the program to be tested is very simple. In other cases, it's strongly recommended to use [dynamic testing](https://github.com/hyperskill/hs-test/wiki/7.-Dynamic-testing).
+**<u>Note:</u>** these examples use static input. Static input means it's determined before the start of the program, but this method of testing revealed serious weaknesses and limitations for testing complex programs. Use static input only when the program to be tested is very simple. In other cases, it's strongly recommended to use [dynamic testing](https://github.com/hyperskill/hs-test/wiki/7.-Dynamic-testing).
 
 ***
 
