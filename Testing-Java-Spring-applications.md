@@ -4,8 +4,6 @@ In our Java testing library there is a possibility to test web backend applicati
 
 ### Spring tests
 
-First of all, this functionality is not available in Library Version 5. At the moment it exists only in the dev branch. To use this functionality you need to replace the current version of the library in gradle dependencies with `'com.github.hyperskill:hs-test:723b24a584891511ffde92a700da585a703ee13e'`.
-
 In Spring tests you only need to override `generate` function, not `check` because each test will be tested differently. Each test will be assigned its own test function by calling the `setCheckFunc` method.
 
 ### Example
@@ -15,10 +13,10 @@ Let's test some class named `SpringDemoApplication`.
 First of all, you need to extend `SpringTest` class and pass this class to the constructor along with the port number on which you are going to run and test this Spring application.
 
 ```java
-import org.hyperskill.hstest.dev.mocks.web.response.HttpResponse;
-import org.hyperskill.hstest.dev.stage.SpringTest;
-import org.hyperskill.hstest.dev.testcase.CheckResult;
-import org.hyperskill.hstest.dev.testcase.TestCase;
+import org.hyperskill.hstest.v6.mocks.web.response.HttpResponse;
+import org.hyperskill.hstest.v6.stage.SpringTest;
+import org.hyperskill.hstest.v6.testcase.CheckResult;
+import org.hyperskill.hstest.v6.testcase.TestCase;
 import springdemo.SpringDemoApplication;
 
 import java.util.List;
