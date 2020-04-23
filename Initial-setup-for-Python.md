@@ -72,7 +72,7 @@ class TicTacToeTest(StageTest):
         return [TestCase()]
 
     def check(self, reply, attach):
-        return CheckResult.true()
+        return CheckResult.correct()
 
 
 if __name__ == '__main__':
@@ -128,7 +128,5 @@ Paste into `tests.py` initial example from above. Then press `Check` button. You
 To create tests for the second stage, click on `Framework Lesson` named `Tic-Tac-Toe` and add new `Task`. Name it `stage2`. Your result should look like the following. You may need to add or delete several files, like in `stage1`.
 
 <img src="https://sun9-30.userapi.com/XeGh9S9XuBr4mt6e54iyhNGaMo3sp9F9AXVH-Q/VpQviejs6G4.jpg" width="600">
-
-<img src="https://pp.userapi.com/c848532/v848532887/1c130e/JVH6CjU04Uk.jpg" width="400">
 
 You created an initial setup and ready to write tests!
