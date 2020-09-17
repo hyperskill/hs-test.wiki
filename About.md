@@ -2,7 +2,7 @@
 
 A Hyperskill project is a set of stages from a technical point of view, where each stage contains a **description** and **tests** to check the correctness of the code written by the student.
 
-It is recommended to read the [algorithm to write an awesome project on Hyperskill](https://docs.google.com/document/d/1D1MX0azO2fSEJwgT8fF6shzaQVaKVQvsMeEBUfJT0Z4/edit) before writing the tests for the stages. Tests are the **last** stage of project creation and you should coordinate the descriptions of the stages with the Hyperskill team before doing so.
+It is recommended to read the [algorithm to write an awesome project on Hyperskill](https://support.hyperskill.org/hc/en-us/articles/360042592052-How-to-write-an-awesome-project) before writing the tests for the stages. Tests are the **last** stage of project creation and you should coordinate the descriptions of the stages with the Hyperskill team before doing so.
 
 ### About project
 
