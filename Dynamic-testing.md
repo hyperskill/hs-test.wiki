@@ -18,7 +18,52 @@ There are 2 dynamic testing approaches now, **dynamic input** and **dynamic meth
 
 This approach is deprecated to use in the Java library and recommended to use in the Python library.
 
-Dynamic input is based on a set of dynamic functions that are called in the process of user program execution. When the user program asks for input and there is no input left, the next dynamic function is called to which the output the program has printed from the previous dynamic function call is passed. Let's see an example:
+Dynamic input is based on a set of dynamic functions that are called in the process of user program execution. When the user program asks for input and there is no input left, the next dynamic function is called to which the output the program has printed from the previous dynamic function call is passed.
+
+To add a dynamic function to the set in Java you need to call `.addInput(..)` which takes a function that takes a `String` (it's user's program output so far printed) and in Python, you need to pass a list of dynamic functions as the `stdin` parameter. 
+
+A dynamic function may:
+- Return a `String`, which is considered to be the next input to be passed to the user's program.
+- Return a `CheckResult` object. In this case, the execution of the user's program immediately stops, and the result of this test is determined by this object.
+- Throw a `TestPassed` or a `WrongAnswer` exception. In this case, the execution of the user's program also immediately stops, and the result of this test is determined by this exception.
+
+By default, dynamic functions can be executed only once, but if you want them to be triggered multiple times, you can pass a number along with the function. In case you pass a negative number, the function will be executed infinitely. Instead of a function, you can also pass a `String`, it's a shortcut to a function that always returns this string as the next input.
+
+Examples of defining dynamic functions
+Java
+```java
+new TestCase<String>()
+    .addInput("input1")                    // Just returns "input1" as the next input once
+    .addInput(12, "input2")                // Just returns "input2" as the next input 12 times
+    .addInput(output -> {                  // Returns "input3" in case user's program printed "hello" before requesting this input
+        if (!output.toLowerCase().trim().contains("hello")) {
+            return CheckResult.wrong("Greet the user!");
+        }
+        return "input3";
+    })
+    .addInput(5, out -> out + "input4")    // Returns 'out + "input4"' 5 times
+    .addInput(String::toLowerCase)         // Returns out.toLowerCase() once
+    .addInput(-1, this::testFunc);         // Returns this.testFunc(out) infinitely (the following dynamic functions will never be executed)
+```
+
+Python
+```python
+TestCase(
+    stdin=[
+        "input1",                          # Just returns "input1" as the next input once
+        (12, "func2"),                     # Just returns "input2" as the next input 12 times
+        lambda output: \                   # Returns "input3" in case user's program printed "hello" before requesting this input
+            CheckResult.wrong("Greet the user!") \
+            if "hello" not in output.lower().strip() \
+            else "input3",
+        (5, lambda out: out + "input4"),  # Returns 'out + "input4"' 5 times
+        str.lower,                        # Returns str.lower(out) once (same as out.lower())
+        (-1, self.test_func)              # Returns self.testFunc(out) infinitely (the following dynamic functions will never be executed)
+    ]
+)
+```
+
+Let's see a more complex example (see comments for explanations):
 
 User's program in Java
 ```java
@@ -218,7 +263,6 @@ if __name__ == '__main__':
     TestUserProgram('user.program').run_tests()
 ```
 
-
 ### Dynamic method
 
 This approach is recommended for testing with the Java library, but not yet implemented in the Python library.
@@ -307,7 +351,7 @@ public class TestUserProgram extends StageTest<String> {
                         // You can force to additionally invoke 'check' method
                         // and test all the output there by returning null in this method
                         // but usually, it's not needed at all since
-                        // you can fully check all the output parts
+                        // you can fully check all the output parts in this method
                         return null;
                     }
                     
@@ -338,7 +382,7 @@ import org.hyperskill.hstest.testing.TestedProgram;
 public class TestUserProgram extends StageTest<String> {
     @DynamicTestingMethod
     CheckResult test() {
-        // the same as in the lambda function
+        // exactly the same as in the lambda function
         return CheckResult.correct();
     }
 
@@ -348,7 +392,12 @@ public class TestUserProgram extends StageTest<String> {
     CheckResult test2() {
         // you can use multiple methods marked with this
         // annotation, but the execution order is not guaranteed
-        // to be from top to bottom, keep it in mind
+        // to be from top to bottom, keep it in mind.
+
+        // Dynamic testing methods are sorted alphabetically by their method name.
+        // with a slight improvement that numbers at the end compared as numbers
+        // so "test2" will execute earlier than "test10"
+
         return CheckResult.correct();
     }
 
