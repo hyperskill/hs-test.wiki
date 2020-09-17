@@ -332,13 +332,14 @@ if __name__ == '__main__':
     SampleTest('sample.sample').run_tests()
 ```
 
-Instead of returning `CheckResult` object you may throw `WrongAnswer` or `TestPassed` error to indicate about the result of the test. It can be useful if you are under a lot of methods and don't want to continue checking everything else. This feature is only available in Java and will be available in Python library from version 3.
+Instead of returning `CheckResult` object you may throw `WrongAnswer` or `TestPassed` error to indicate about the result of the test. It can be useful if you are under a lot of methods and don't want to continue checking everything else.
 
-Since throwing any exception in the `check` method is prohibited (it indicates that something went wrong in tests and tests should be corrected), a lot of tests forced to be written like this:
+Since throwing any exceptions in the `check` method is prohibited (it indicates that something went wrong in tests and tests should be corrected), a lot of tests forced to be written like this:
 
+Java
 ```java
-... deep into methods
-    if (some parse problem) {
+... deep into method calls
+    if (some_parse_problem) {
         throw new Exception(feedback);
     }
 ...
@@ -353,11 +354,29 @@ try {
 ...
 ```
 
-Allowing to throw `WrongAnswer` error you can write this code in more understandable way without many unnecessary `try/catch` constructions.
+Python
+```python
+... deep into function calls
+    if some_parse_problem:
+        raise Exception(feedback)
+...
 
+... check method
+try:
+    grids = Grid.parse(out);
+except Exception:
+    return CheckResult.wrong(ex.message)
+...
+```
+
+Allowing to throw `WrongAnswer` error you can write this code in a more understandable way without many unnecessary `try/catch` constructions.
+
+Java
 ```java
-... deep into methods
-    if (some parse problem) {
+import org.hyperskill.hstest.exception.outcomes.WrongAnswer;
+
+... deep into method calls
+    if (some_parse_problem) {
        throw new WrongAnswer(feedback);
     }
 ...
@@ -365,4 +384,17 @@ Allowing to throw `WrongAnswer` error you can write this code in more understand
 ... check method
 List<Grid> grids = Grid.parse(out);
 ...
+```
+
+Python
+```python
+from hstest.exceptions import WrongAnswer
+
+... deep into function calls
+    if some_parse_problem:
+        raise WrongAnswer(feedback)
+...
+
+... check method
+grids = Grid.parse(out);
 ```
