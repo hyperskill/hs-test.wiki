@@ -2,7 +2,7 @@
 1. **[About](https://github.com/hyperskill/hs-test/wiki/About)**
 2. **[Life cycle](https://github.com/hyperskill/hs-test/wiki/Life-cycle)**
 3. **[Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Python)**
-4. **[Initial setup for Java and Kotlin](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Java-and-Kotlin)**
+4. **[Initial setup for Java, Kotlin, Scala](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Java,-Kotlin,-Scala)**
 5. **[Generating and checking](https://github.com/hyperskill/hs-test/wiki/Generating-and-checking)**
 6. **[Different check methods](https://github.com/hyperskill/hs-test/wiki/Different-check-methods)**
 7. **[Dynamic testing](https://github.com/hyperskill/hs-test/wiki/Dynamic-testing)**
