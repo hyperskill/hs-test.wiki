@@ -2,16 +2,16 @@
 
 There are several different outcomes in the `hs-test` library.
 
-1. Wrong Answer
-2. Presentation Error
+1. Wrong answer
+2. Presentation error
 3. Exception
 4. Error
-5. Fatal Error
+5. Unexpected error
 6. Syntax Error (Python) / Compilation Error (Java)
 
-### Wrong Answer
+### Wrong answer
 
-This outcome appears when the user's program has successfully completed, but the check method returns false. In this case, the user is also shown feedback.
+This outcome appears when the user's program has successfully completed, but the check method (or dynamic input function) returns false (or throws `WrongAnswer`). In this case, the user is also shown feedback.
 
 Let's consider such a test case - the program must add two numbers located on different lines. You may see an example of tests below:
 
@@ -155,18 +155,52 @@ The same outcome in python looks like this:
 Exception in test #1
 
 Traceback (most recent call last):
-  File "sum\main.py", line 9, in <module>
+  File "sum/main.py", line 9, in <module>
     print(get_sum())
-  File "sum\main.py", line 5, in get_sum
+  File "sum/main.py", line 5, in get_sum
     num2 = int(nums[1])
 IndexError: list index out of range
 ```
 
 ### Error
 
-This outcome occurs when a user has clearly done something wrong, but it has not led to an exception. At the moment, this outcome is shown in two cases.
+This outcome occurs when a user has clearly done something wrong, but it has not led to an exception. This outcome is shown in the following cases:
 
-The first one is if the user wants to force an exit from the solution's testing.
+1) Time limit exceeded. It the user's program has gone into an infinite loop tests will wait 15 seconds by default and then stop the test with an error.
+An example of the feedback:
+```
+Error in test #1
+
+In this test, the program is running for a long time, more than 15 seconds. Most likely, the program has gone into an infinite loop.
+```
+
+2) Main method not found (Java) / Module not found (Python). In this case, the user most likely deleted the main method / deleted the file being tested.
+An example of the feedback:
+```
+Error in test #1
+
+No main method found in class Main
+```
+
+3) In case the student forgot to close the file after opening it and reading it in the code.
+An example of the feedback:
+```
+Error in test #1
+
+java.nio.file.FileSystemException
+
+The file text.txt can't be deleted after the end of the test. Probably you didn't close File or Scanner.
+```
+
+4) In case the user's program has printed something that is not a number, but tests tried to parse it as a number.
+An example of the feedback:
+```
+Error in test #1
+
+Cannot parse Integer from the output part "number is 12"
+```
+
+Also, prior to version 7 of `hs-test` and version 2 of `hs-test-python`, it was prohibited to force an exit from the user's program.
 
 In Java there are two ways to do that:
 1. `System.exit(0);`
@@ -184,46 +218,9 @@ In Python, there are a bit more ways:
 9. `signal.siginterrupt(signal.SIGINT, True)`
 10. `multiprocessing.current_process().kill()`
 
-Any of these methods results in the outcome like this in Java:
-```
-Error in test #1 - Tried to exit
+The reason for that was that after calling these methods Java and Python interpreters shut down along with the testing process, so no feedback was given to the user. From `hs-test v7` and `hs-test-python v2` it is possible to use the abovementioned methods to force exit the user's program and such action doesn't result in tests' exit.
 
-at java.base/java.lang.Runtime.exit(Runtime.java:113)
-	at java.base/java.lang.System.exit(System.java:1746)
-	at converter.Main.getSum(Main.java:8)
-	at converter.Main.main(Main.java:17)
-```
-And like this in Python
-```
-Error in test #1
-
-Tried to exit.
-```
-
-The second case is when the student forgot to close the file after opening it and reading it in the code. An example of a student code where such an error occurs can be seen below:
-
-```java
-...
-public static void main(String[] args) throws Exception {
-    File file = new File("text.txt");
-    Scanner scanner = new Scanner(file);
-    System.out.println(scanner.nextLine());
-}
-...
-```
-
-The user will get the error outcome. It will look like follows:
-
-```
-Error in test #1
-
-java.nio.file.FileSystemException
-
-The file text.txt can't be deleted after the end of the test. Probably you didn't close File or Scanner.
-```
-There is no such feature in Python library.
-
-### Fatal Error
+### Unexpected error
 
 This outcome appears when the student's program has completed successfully, but an exception occurred during checking. In this case, it is the fault of the person who wrote the tests and the tests should be corrected. The example below shows this problem. The student should write a program that adds two numbers from the standard input and displays the result.
 
@@ -296,15 +293,17 @@ try {
 }
 ```
 
-If an exception in check method occurs, the user will get the fatal error outcome. It will look like follows:
+If an exception in the check method occurs, the user will get an unexpected error outcome. It will look like follows:
 
 ```
-Fatal error in test #1, please send the report to Hyperskill team.
+Unexpected error in test #1
+
+We have recorded this bug and will fix it soon.
 
 OS Windows 10
 Java 11.0.1
 Vendor Oracle Corporation
-Testing library version 5
+Testing library version 7.2
 
 ...
 ```
