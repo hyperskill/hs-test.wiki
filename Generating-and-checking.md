@@ -364,7 +364,7 @@ Python
 ... check method
 try:
     grids = Grid.parse(out);
-except Exception:
+except Exception ex:
     return CheckResult.wrong(ex.message)
 ...
 ```
