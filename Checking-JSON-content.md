@@ -5,7 +5,41 @@ The testing library provides a powerful tool to test JSON objects based on stati
 ### Creating templates
 
 
+
 ### Building template for an object
+
+`isObject(...)` returns `JsonObjectBuilder` and can be configured using `.value(...)` methods described below.
+
+Available methods to create object template:
+1. `isObject()` without configuration matches an empty object
+2. `isObject(JsonAnyBuilder unused)` is only used to write `isObject(any())` which matches an object with any key-value pairs. Cannot be configured.
+
+Available methods to configure object template:
+1. `.value(String key, int value)` matches object that contains key `key` with value `value`
+2. `.value(String key, double value)` same as 1
+3. `.value(String key, boolean value)` same as 1
+4. `.value(String key, String value)` same as 1
+5. `.value(String key, Pattern valueRegex)` matches object that contains key `key` and string value that matches pattern `valueRegex`
+6. `.value(String key, int... values)` matches object that contains key `key` with value as an array of `values`
+7. `.value(String key, double... value)` same as 6
+8. `.value(String key, boolean... value)` same as 6
+9. `.value(String key, String... value)` same as 6
+10. `.value(Pattern keyRegex, int value)` matches object that contains key that matches pattern `keyRegex` with value `value`
+11. `.value(Pattern keyRegex, double value)` same as 9
+12. `.value(Pattern keyRegex, boolean value)` same as 9
+13. `.value(Pattern keyRegex, String value)` same as 9
+14. `.value(Pattern keyRegex, Pattern valueRegex)` matches object that contains key that matches pattern `keyRegex`and string value that matches pattern `valueRegex`
+15. `.value(Pattern keyRegex, int... values)` matches object that contains key that matches pattern `keyRegex` with value as an array of `values`
+16. `.value(Pattern keyRegex, double... value)` same as 13
+17. `.value(Pattern keyRegex, boolean... value)` same as 13
+18. `.value(Pattern keyRegex, String... value)` same as 13
+19. `.value(StringChecker key, int value)` matches object that contains key that matches `key
+
+ 
+19. `.value(String key, JsonBaseBuilder value)` matches object that contains key `key` and value that matches template `value`
+20. `.value(Pattern regex, JsonBaseBuilder value)` matches object that contains key that matches pattern `keyRegex` and value that matches template `value`
+21. `.value(StringChecker key, JsonBaseBuilder value)` matches object that contains key that matches `key
+
 
 To test the following JSON object:
 ```
@@ -13,7 +47,8 @@ To test the following JSON object:
     "date": "2019-10-11",
     "time": "20:11",
     "cost": 12.32,
-    "pic": "qwe.png"
+    "pic": "qwe.png",
+    "all_years": [2011, 2013, 2014, 2020]
 }
 ```
 
@@ -23,14 +58,15 @@ isObject()
     .value("date", compile("\\d{4}-\\d{2}-\\d{2}"))
     .value("time", compile("\\d{2}:\\d{2}"))
     .value("cost", isNumber())
-    .value("pic", isString(s -> s.endsWith(".png"))
+    .value(compile("pic|img"), isString(s -> s.endsWith(".png"))
+    .value(key -> key.endsWith("years"), 2011, 2013, 2014, 2020)
 ```
 
 ### Building template for an array
 
 `isArray(...)` returns `JsonArrayBuilder` and can be configured using `.item(...)` methods described below.
 
-Available methods to create JSON object template:
+Available methods to create array template:
 1. `isArray()` without configuration matches an empty array
 2. `isArray(int length)` matches an array of `length` elements
 3. `isArray(JsonBaseBuilder itemsTemplate)` matches an array whose elements match `itemsTemplate`. Example: `isArray(isInteger())` matches an array of any integers, `isArray(any())` matches any array.
@@ -42,7 +78,7 @@ Available methods to create JSON object template:
 9. `isArray(ArrayLengthChecker lengthChecker)` matches an array whose length matches `lengthChecker`. For example `isArray(len -> len < 10)` matches an array with less than 10 elements.
 10. `isArray(ArrayLengthChecker lengthChecker, JsonBaseBuilder itemsTemplate)` matches an array whose length matches `lengthChecker` and items match `itemsTemplate` template.
 
-Available methods to configure JSON object template:
+Available methods to configure array template:
 1. `.item(int value)` matches array whose next element is equal to `value`
 2. `.item(double value)` same as 1
 3. `.item(boolean value)` same as 1
