@@ -39,12 +39,17 @@ Available methods to create JSON object template:
 6. `isArray(double... values)` same as 5
 7. `isArray(boolean... values)` same as 5
 8. `isArray(String... values)` same as 5
+9. `isArray(ArrayLengthChecker lengthChecker)` matches an array whose length matches `lengthChecker`. For example `isArray(len -> len < 10)` matches an array with less than 10 elements.
+10. `isArray(ArrayLengthChecker lengthChecker, JsonBaseBuilder itemsTemplate)` matches an array whose length matches `lengthChecker` and items match `itemsTemplate` template.
 
 Available methods to configure JSON object template:
-
-
-
-in case you allow any other values in a JSON object besides those that you have already configured. After calling this method you can't configure other values so this method should be last to call.
+1. `.item(int value)` matches array whose next element is equal to `value`
+2. `.item(double value)` same as 1
+3. `.item(boolean value)` same as 1
+4. `.item(String value)` same as 1
+5. `.item(Pattern regex)` matches array whose next element is a string that matches pattern `regex`.
+7. `.item(JsonBaseBuilder value) `matches array whose next element matches template `value`. Example: `.item(isInteger())` matches any integer item, `.item(any())` matches any item.
+8. `.anyOtherItems()` in case you allow any other values in a JSON object besides those that you have already configured. After calling this method you can't configure other values so this method should be last to call.
 
 To test the following JSON array:
 ```
