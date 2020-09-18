@@ -263,7 +263,7 @@ DynamicTesting[] dt = new DynamicTesting[] {
 };
 ```
 
-You can see the `this::reloadServer` line, it's used to check if the user used the database to store data and not in-memory objects. Typical `relaodServer` method is presented below (it didn't implemented in `SpringTest` class):
+You can see the `this::reloadServer` line, it's used to check if the user used the database to store data and not in-memory objects (in case it is mentioned in the description that the database should be used, otherwise no need to reload the server). Typical `relaodServer` method is presented below (it didn't implemented in `SpringTest` class):
 ```
 private CheckResult reloadServer() {
     try {
