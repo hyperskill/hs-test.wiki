@@ -16,6 +16,50 @@ Your setup so far should look like this:
 
 <img src="https://sun2-4.userapi.com/Nc-DfBFP9X-gFqdXgSCZ7yiCUTsytrSCYSZVBA/a75R4hXct_o.jpg" width="700">
 
+Every Spring application should contain its own dependencies in a separate `build.grale` file at the root of every stage. 
+
+Here its possible content (**Note**: currently, this is all the dependencies installed for web testing Spring applications on Hyperskill. You may use all of them or part of them, but no more if you are writing tests to be graded in web interface. Contact Hyperksill so we can add other useful dependencies)
+```
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.3.1.RELEASE'
+    id 'io.spring.dependency-management' version '1.0.9.RELEASE'
+}
+
+sourceCompatibility = 11
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets.main.resources.srcDirs = ["resources"]
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+}
+```
+
+Also, you should create a `resources/application.properties` file and set up a port `8889` and open external shutdown possibility via actuator, so tests can shut down Spring application externally. Use the following lines (you can add other lines, but these ones should be here):
+```
+server.port=8889
+management.endpoints.web.exposure.include=*
+management.endpoint.shutdown.enabled=true
+```
+
+Now your setup may look like follows:
+
+<img src="https://sun9-75.userapi.com/i_1Kv4sr2RJpsG9tjpy9XIQpEiniQp5WwA329w/ptsU4qEDdGI.jpg" width="700">
+
+If you see the addition `(excluded)` near your files, you should right-click on the file and select `Course Creator -> Include into Task`
+
+<img src="https://sun9-3.userapi.com/4dVM5WTvUpY4ncoLzBnC8UYHVcJP62hicIRaxQ/ia5E27tnz20.jpg" width="700">
+
+**Note**: On Hyperskill's web interface, only a single file can be shown, so you should mark files that users shouldn't change as hidden. Normally, in a regular project, only tests are hidden but keeping in mind that users should solve this problem via web interface you should leave only one file as visible. So, tests, `build.gradle`, `application.properties` and all except one Java sources should be hidden. You can hide files right-clicking and selecting `Course Creator -> Hide from Learner`
+
+<img src="https://sun2-4.userapi.com/P4_M8ZkR2S6ptVKQqa4V09LXkv7SKQ96rn_X_w/9gCFLukZu6s.jpg" width="700">
+
 
 
 ### Example
