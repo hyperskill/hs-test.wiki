@@ -22,5 +22,6 @@ This document is divided into the following sections:
 7. **[Dynamic testing](https://github.com/hyperskill/hs-test/wiki/Dynamic-testing)**
 8. **[Presentation error](https://github.com/hyperskill/hs-test/wiki/Presentation-error)**
 9. **[Outcomes of testing](https://github.com/hyperskill/hs-test/wiki/Outcomes-of-testing)**
+10. **[Checking JSON](https://github.com/hyperskill/hs-test/wiki/Checking-JSON)**
 10. **[Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)**
 11. **[Testing Java Spring applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Spring-applications)**
