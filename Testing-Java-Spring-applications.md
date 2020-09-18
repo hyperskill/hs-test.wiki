@@ -60,7 +60,9 @@ If you see the addition `(excluded)` near your files, you should right-click on 
 
 <img src="https://sun2-4.userapi.com/P4_M8ZkR2S6ptVKQqa4V09LXkv7SKQ96rn_X_w/9gCFLukZu6s.jpg" width="700">
 
+After all, to publish problems on Stepik do a right-click on the icon with 4 empty squares and select `Course Creator -> Upload Hyperskill Lesson on Stepik`
 
+<img src="https://sun2-3.userapi.com/VbkJH2uY_gRuyIN0o1mbjhyy3ggUTbbyrlLL5A/j-PeqNw1eNQ.jpg" width="700">
 
 ### Example
 
@@ -69,13 +71,8 @@ Let's test some class named `SpringDemoApplication`.
 First of all, you need to extend `SpringTest` class and pass this class to the constructor along with the port number on which you are going to run and test this Spring application.
 
 ```java
-import org.hyperskill.hstest.v6.mocks.web.response.HttpResponse;
-import org.hyperskill.hstest.v6.stage.SpringTest;
-import org.hyperskill.hstest.v6.testcase.CheckResult;
-import org.hyperskill.hstest.v6.testcase.TestCase;
+import org.hyperskill.hstest.stage.SpringTest;
 import springdemo.SpringDemoApplication;
-
-import java.util.List;
 
 public class DemoTest extends SpringTest {
     public DemoTest() {
@@ -84,48 +81,59 @@ public class DemoTest extends SpringTest {
 }
 ```
 
-Second, you need to add a special file with properties to allow shutting down the server externally. It could be done by specifying a resource folder in the **user's** `build.gradle` (not in `build.gradle` used for testing - user's `build.gradle` is part of the user's solution for the stage).
+You can omit the port, this way the library will scan the properties file for the port number (since `v7.2`, in `v7.1` the default port will be set, and it will be `8889`).
+```
+super(SpringDemoApplication.class);
+```
 
-```groovy
-plugins {
-	id 'org.springframework.boot' version '2.1.5.RELEASE'
-	id 'java'
-}
+If you want to use a database, you can pass the name of the database as the third parameter.
+```
+super(SpringDemoApplication.class, 8889, "../demodb.mv.db");
+```
 
-apply plugin: 'io.spring.dependency-management'
+Provided the following lines in the properties:
+```
+spring.datasource.url=jdbc:h2:file:../demodb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=password
 
-sourceCompatibility = '11'
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=update
 
-repositories {
-	mavenCentral()
-}
+spring.h2.console.enabled=true
+spring.h2.console.settings.trace=false
+spring.h2.console.settings.web-allow-others=false
+```
 
-sourceSets.main.resources.srcDirs = ["src/resources"]
-
+And in the `build.gradle`
+```
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter'
-	implementation 'org.springframework.boot:spring-boot-starter-actuator'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	compile("org.springframework.boot:spring-boot-starter-web")
+    // ...
+    runtimeOnly 'com.h2database:h2'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // ...
 }
 ```
 
-And by specifying properties file itself.
-
-```
-server.port=8889
-management.endpoints.web.exposure.include=*
-management.endpoint.shutdown.enabled=true
-```
-
-Let's imagine that on URL `/api/user/` the Spring application should return a list of all users in the JSON format (in this case, there should be 2 users in the output). The test will look like this:
+Now, let's imagine that on URL `/api/user/` the Spring application should return a list of all users in the JSON format (in this case, there should be 2 users in the output). The test will look like this:
 
 ```java
-new TestCase<>().setCheckFunc((r, a) -> {
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import org.hyperskill.hstest.dynamic.input.DynamicTestingMethod;
+import org.hyperskill.hstest.mocks.web.response.HttpResponse;
+import org.hyperskill.hstest.stage.SpringTest;
+import org.hyperskill.hstest.testcase.CheckResult;
+import springdemo.SpringDemoApplication;
+
+...
+
+CheckResult testGet() {
     HttpResponse response = get("/api/user/").send();
 
     if (response.getStatusCode() != 200) {
-        return CheckResult.FALSE("GET /api/user/ should respond with " +
+        return CheckResult.wrong("GET /api/user/ should respond with " +
             "status code 200, responded: " + response.getStatusCode() + "\n\n" +
             "Response body:\n" + response.getContent());
     }
@@ -134,24 +142,34 @@ new TestCase<>().setCheckFunc((r, a) -> {
     try {
         json = response.getJson();
     } catch (Exception ex) {
-        return CheckResult.FALSE("GET /api/user/ should return a valid JSON");
+        return CheckResult.wrong("GET /api/user/ should return a valid JSON");
     }
 
     if (!json.isJsonArray()) {
-        return CheckResult.FALSE("GET /api/user/ should return an array of objects");
+        return CheckResult.wrong("GET /api/user/ should return an array of objects");
     }
 
     JsonArray array = json.getAsJsonArray();
 
     if (array.size() != 2) {
-        return CheckResult.FALSE("GET /api/user/ should initially return 2 objects");
+        return CheckResult.wrong("GET /api/user/ should initially return 2 objects");
     }
 
-    return CheckResult.TRUE;
-}),
+    return CheckResult.correct();
+}
 ```
 
-Notice the method `get` - you can use it to send GET request to the tested application. You also can use `post`, `put` and `delete` methods - they all declared in the `SpringTest` class.
+**Note**: for complex JSON responses you may want to use [advanced JSON checking](https://github.com/hyperskill/hs-test/wiki/Checking-JSON).
+
+Notice, that you shouldn't add annotation `@DynamicTestingMethod`, you will add it later.
+
+Notice the method `get` - you can use it to send a GET request to the tested application. You also can use `post`, `put`, and `delete` methods - they all declared in the `SpringTest` class. They are:
+1. `HttpRequest get(String address)` constructs a GET request to the specified address. Address should not contain host or port - they are added automatically. The address should already contain GET parameters in case you want to add them to the request.
+2. `HttpRequest post(String address, String content)` constructs a POST request with JSON content and also adds header `Content: application/json`
+3. `HttpRequest post(String address, Map<String, String> params)` constructs a POST request with params content and also adds header `Content: application/x-www-form-urlencoded`
+4. `HttpRequest put(String address, String content)` constructs a PUT request with JSON content and also adds header `Content: application/json`
+5. `HttpRequest put(String address, Map<String, String> params)` constructs a PUT request with params content and also adds header `Content: application/x-www-form-urlencoded`
+6. `HttpRequest delete(String address)` constructs a DELETE request to the specified address
 
 You can see an example with the `post` method below (for example, an application should create a new user using `POST /api/user/` and return a total number of users):
 
@@ -172,11 +190,11 @@ private String newUser = "{\n" +
 
 ...
 
-new TestCase<>().setCheckFunc((r, a) -> {
+CheckResult testPost(int requiredUsers) {
     HttpResponse response = post("/api/user/", newUser).send();
 
     if (response.getStatusCode() != 200) {
-        return CheckResult.FALSE("POST /api/user/ should respond with " +
+        return CheckResult.wrong("POST /api/user/ should respond with " +
             "status code 200, responded: " + response.getStatusCode() + "\n\n" +
             "Response body:\n" + response.getContent());
     }
@@ -185,17 +203,74 @@ new TestCase<>().setCheckFunc((r, a) -> {
     try {
         totalUsers = Integer.parseInt(response.getContent());
     } catch (NumberFormatException ex) {
-        return CheckResult.FALSE("POST /api/user/ " +
+        return CheckResult.wrong("POST /api/user/ " +
             "should create a user and return a number of users. No number was in the response.");
     }
 
-    if (totalUsers != 3) {
-        return CheckResult.FALSE("POST /api/user/ " +
+    if (totalUsers != requiredUsers) {
+        return CheckResult.wrong("POST /api/user/ " +
             "should create a user and return a number of users. " +
-            "Expected to receive \"3\", received: \"" + totalUsers + "\"");
+            "Expected to receive \"" + requiredUsers + "\", received: \"" + totalUsers + "\"");
     }
 
-    return CheckResult.TRUE;
-}),
+    return CheckResult.correct();
+}
 ```
 
+You can define a series of requests as your test. This way, every request would be treated as an individual test. Mark with `@DynamicTestingMethod` annotation a public `List` or public array of `DynamicTesting` objects. See the real example below form the `WebQuizEngine` project:
+
+```
+@DynamicTestingMethod
+DynamicTesting[] dt = new DynamicTesting[] {
+    () -> testAllQuizzes(0),
+
+    () -> testCreateQuiz(1),
+    () -> testQuizExists(1),
+    () -> testQuizNotExists(1),
+
+    () -> testAllQuizzes(2),
+    this::reloadServer,
+    () -> testAllQuizzes(2),
+    () -> checkQuizSuccess(quizIds[0], "[2]", true),
+    () -> checkQuizSuccess(quizIds[0], "[3]", false),
+    () -> checkQuizSuccess(quizIds[1], "[0]", false),
+    () -> checkQuizSuccess(quizIds[1], "[1]", true),
+
+    () -> addIncorrectQuiz(error400noTitle),
+    () -> addIncorrectQuiz(error400emptyTitle),
+    () -> addIncorrectQuiz(error400noText),
+    () -> addIncorrectQuiz(error400emptyText),
+    () -> addIncorrectQuiz(error400noOptions),
+    () -> addIncorrectQuiz(error400emptyOptions),
+    () -> addIncorrectQuiz(error400oneOption),
+
+    () -> testCreateQuiz(3),
+    () -> testQuizExists(3),
+    () -> testQuizNotExists(3),
+    () -> checkQuizSuccess(quizIds[3], "[]", false),
+    () -> checkQuizSuccess(quizIds[3], "[0]", false),
+    () -> checkQuizSuccess(quizIds[3], "[1]", false),
+    () -> checkQuizSuccess(quizIds[3], "[2]", false),
+    () -> checkQuizSuccess(quizIds[3], "[3]", false),
+
+    () -> testAllQuizzes(7),
+    this::reloadServer,
+    () -> testAllQuizzes(7),
+    () -> checkQuizSuccess(quizIds[5], "[]", true),
+    () -> checkQuizSuccess(quizIds[5], "[0]", false),
+    () -> checkQuizSuccess(quizIds[6], "[0,1,2]", false),
+    () -> checkQuizSuccess(quizIds[6], "[0,1,3]", true),
+};
+```
+
+You can see the `this::reloadServer` line, it's used to check if the user used the database to store data and not in-memory objects. Typical `relaodServer` method is presented below (it didn't implemented in `SpringTest` class):
+```
+private CheckResult reloadServer() {
+    try {
+        reloadSpring();
+    } catch (Exception ex) {
+        throw new FatalError(ex.getMessage());
+    }
+    return CheckResult.correct();
+}
+```
