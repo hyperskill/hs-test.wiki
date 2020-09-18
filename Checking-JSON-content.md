@@ -134,6 +134,7 @@ isArray()
         .value("number", 23)
         .value("reason", "flew fast"))
     .item(45)
+    .item(isNull())
     .anyOtherItems())
 ```
 
@@ -182,3 +183,86 @@ Available methods to create boolean template:
 3. `isBoolean(BooleanChecker checker)` matches boolean that matches `checker`
 
 `BooleanChecker` is a functional interface that takes a boolean and returns a boolean. If it returns true, the match is considered successful. For example `bool -> bool == computeOtherBool()`.
+
+### Complex example
+
+For a given JSON:
+```
+{
+    "name": "123",
+    "car": {
+        "model": "Tesla Roadster",
+        "year": 2018,
+        "repairs": [
+            {
+                "date": "2019-10-11",
+                "time": "20:11",
+                "cost": 12.32,
+                "pic": "qwe.png",
+                "all_years": [2011, 2013, 2014, 2020]
+            },
+            {
+                "date": "2019-11-12",
+                "time": "21:12",
+                "cost": 34,
+                "img": "wer.png",
+                "all_years": [2011, 2013, 2014, 2020]
+            }
+        ]
+    },
+    "rocket": {
+        "name": "Falcon 9",
+        "launches": "89+",
+        "mentioned": [
+            12, 34, 56
+        ],
+        "memorable": [
+            {
+                "num": 12,
+                "why": "flew high"
+            },
+            {
+                "number": 23,
+                "reason": "flew fast"
+            },
+            45,
+            null,
+            false
+        ]
+    },
+    "options": {
+        "12": null
+    }
+}
+```
+
+You can check it with the following template:
+```
+isObject()
+    .value("name", isString())
+    .value("car", isObject()
+        .value("model", "Tesla Roadster")
+        .value("year", 2018)
+        .value("repairs", isArray(2, 
+            isObject()
+                .value("date", compile("\\d{4}-\\d{2}-\\d{2}"))
+                .value("time", compile("\\d{2}:\\d{2}"))
+                .value("cost", isNumber())
+                .value(compile("pic|img"), isString(s -> s.endsWith(".png")))
+                .value(key -> key.endsWith("years"), 2011, 2013, 2014, 2020))))
+    .value("rocket", isObject()
+        .value("name", "Falcon 9")
+        .value("launches", compile("[0-9]+\\+"))
+        .value("mentioned", isArray(12, 34, 56))
+        .value("memorable", isArray()
+            .item(isObject()
+                    .value("num", isInteger(i -> i == 12 || i == 13))
+                    .value(compile("..y"), "flew high"))
+            .item(isObject()
+                    .value("number", 23)
+                    .value("reason", "flew fast"))
+            .item(45)
+            .item(isNull())
+            .anyOtherItems()))
+    .value("options", any())
+```
