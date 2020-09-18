@@ -1,10 +1,21 @@
 ### About
 
-The testing library provides a powerful tool to test JSON objects based on static `expect` method described in the [Presentation error section](https://github.com/hyperskill/hs-test/wiki/Presentation-error). To test JSON, you need to write `expect(string).asJosn().check(template)`
+The testing library provides a powerful tool to test JSON objects based on static `expect` method described in the [Presentation error section](https://github.com/hyperskill/hs-test/wiki/Presentation-error). To test JSON, you need to write `expect(string).asJson().check(template)`
 
 ### Creating templates
 
+You can create templates with the following methods:
+1. `any()` matches any object, array, number, or null.
+2. `isObject(...)` matches JSON object
+3. `isArray(...)` matches JSON array
+4. `isString(...)` matches JSON string
+5. `isNumber(...)` matches JSON number
+6. `isInteger(...)` matches JSON number that can be presented as an integer
+7. `isDouble(...)` matches JSON number that can be presented as a double
+8. `isBoolean(...)` matches JSON bool
+9. `isNull()` matches JSON null
 
+All the methods return objects that inherit `JsonBaseBuilder` so you can use them to check objects' values and arrays' items. 
 
 ### Building template for an object
 
@@ -46,7 +57,7 @@ Available methods to configure object template:
 29. `.value(Pattern regex, JsonBaseBuilder value)` matches object that contains key that matches pattern `keyRegex` with value that matches template `value`
 30. `.value(StringChecker key, JsonBaseBuilder value)` matches object that contains key that matches checker `key` with value that matches template `value`
 
-`StringChecker` is a functional interface that takes a `String` key and returns a boolean. If it returns true, the match is considered successful. For example checker `key -> key.length() < 10` would match a key that has a length fewer than 10 characters.
+`StringChecker` is a functional interface that takes a `String` key and returns a boolean. If it returns true, the match is considered successful. For example, checker `key -> key.length() < 10` would match a key that has a length fewer than 10 characters.
 
 To test the following JSON object:
 ```
@@ -85,7 +96,7 @@ Available methods to create array template:
 9. `isArray(ArrayLengthChecker lengthChecker)` matches an array whose length matches `lengthChecker`
 10. `isArray(ArrayLengthChecker lengthChecker, JsonBaseBuilder itemsTemplate)` matches an array whose length matches `lengthChecker` and items match `itemsTemplate` template
 
-`ArrayLengthChecker` is a functional interface that takes a integer key and returns a boolean. If it returns true, the match is considered successful. For example checker `len -> len < 10` would match an array with less than 10 elements.
+`ArrayLengthChecker` is a functional interface that takes an integer key and returns a boolean. If it returns true, the match is considered successful. For example, checker `len -> len < 10` would match an array with less than 10 elements.
 
 Available methods to configure array template:
 1. `.item(int value)` matches array whose next element is equal to `value`
@@ -126,4 +137,48 @@ isArray()
     .anyOtherItems())
 ```
 
-### Checking integers
+### Checking strings
+
+`isString(...)` returns `JsonStringBuilder.
+
+Available methods to create string template:
+1. `isString()` matches any string
+2. `isString(String value)` matches string that is equal to `value`
+3. `isString(Pattern regex)` matches string that matches pattern `regex`
+4. `isString(StringChecker checker)` matched string that matches `checker`
+
+`StringChecker` is a functional interface that takes a `String` and returns a boolean. If it returns true, the match is considered successful. For example, checker `str -> str.length() < 10` would match a string whose length is less than 10.
+
+### Checking numbers
+
+`isNumber(...)` returns `JsonNumberBuilder` or `JsonIntegerBuilder` or `JsonDoubleBuilder` based on arguments passed to it.
+
+`isInteger(...)` returns `JsonIntegerBuilder`
+
+`isDouble(...)` returns `JsonDoubleBuilder`
+
+Available methods to create number template:
+1. `isNumber()` matches any number, integer or double
+2. `isNumber(int value)` matches integer `value`
+3. `isNumber(double value)` matches double `value`
+4. `isInteger()` matches any integer
+5. `isInteger(int value)` same as 2
+6. `isInteger(IntegerChecker checker)` matches integer that matches `checker`
+7. `isDouble()` matches any double
+8. `isDouble(double value)` same as 3
+9. `isDouble(DoubleChecker checker)` matches double that matches `checker`
+
+`IntegerChecker` is a functional interface that takes an integer and returns a boolean. If it returns true, the match is considered successful. For example, checker `num -> num < 10` would match an integer that is less than 10.
+
+`DoubleChecker` is a functional interface that takes a double and returns a boolean. If it returns true, the match is considered successful. For example, checker `num -> num < 0.5` would match a double that is less than 0.5.
+
+### Checking boolean
+
+`isBoolean(...)` returns `JsonBooleanBuilder`.
+
+Available methods to create boolean template:
+1. `isBoolean()` matches any boolean
+2. `isBoolean(boolean value)` matches boolean `value`
+3. `isBoolean(BooleanChecker checker)` matches boolean that matches `checker`
+
+`BooleanChecker` is a functional interface that takes a boolean and returns a boolean. If it returns true, the match is considered successful. For example `bool -> bool == computeOtherBool()`.
