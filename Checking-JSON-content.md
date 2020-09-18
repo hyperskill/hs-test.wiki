@@ -19,27 +19,34 @@ Available methods to configure object template:
 2. `.value(String key, double value)` same as 1
 3. `.value(String key, boolean value)` same as 1
 4. `.value(String key, String value)` same as 1
-5. `.value(String key, Pattern valueRegex)` matches object that contains key `key` and string value that matches pattern `valueRegex`
+5. `.value(String key, Pattern valueRegex)` matches object that contains key `key` with string value that matches pattern `valueRegex`
 6. `.value(String key, int... values)` matches object that contains key `key` with value as an array of `values`
 7. `.value(String key, double... value)` same as 6
 8. `.value(String key, boolean... value)` same as 6
 9. `.value(String key, String... value)` same as 6
 10. `.value(Pattern keyRegex, int value)` matches object that contains key that matches pattern `keyRegex` with value `value`
-11. `.value(Pattern keyRegex, double value)` same as 9
-12. `.value(Pattern keyRegex, boolean value)` same as 9
-13. `.value(Pattern keyRegex, String value)` same as 9
-14. `.value(Pattern keyRegex, Pattern valueRegex)` matches object that contains key that matches pattern `keyRegex`and string value that matches pattern `valueRegex`
+11. `.value(Pattern keyRegex, double value)` same as 10
+12. `.value(Pattern keyRegex, boolean value)` same as 10
+13. `.value(Pattern keyRegex, String value)` same as 10
+14. `.value(Pattern keyRegex, Pattern valueRegex)` matches object that contains key that matches pattern `keyRegex`with string value that matches pattern `valueRegex`
 15. `.value(Pattern keyRegex, int... values)` matches object that contains key that matches pattern `keyRegex` with value as an array of `values`
-16. `.value(Pattern keyRegex, double... value)` same as 13
-17. `.value(Pattern keyRegex, boolean... value)` same as 13
-18. `.value(Pattern keyRegex, String... value)` same as 13
-19. `.value(StringChecker key, int value)` matches object that contains key that matches `key
+16. `.value(Pattern keyRegex, double... value)` same as 15
+17. `.value(Pattern keyRegex, boolean... value)` same as 15
+18. `.value(Pattern keyRegex, String... value)` same as 15
+19. `.value(StringChecker key, int value)` matches object that contains key that matches checker `key` with value `value`
+20. `.value(StringChecker key, double value)` same as 19
+21. `.value(StringChecker key, boolean value)` same as 19
+22. `.value(StringChecker key, String value)` same as 19
+23. `.value(StringChecker key, Pattern valueRegex)` matches object that contains key that matches checker `key` with value that matches pattern `valueRegex`
+24. `.value(StringChecker key, int... values)` matches object that contains key that matches checker `key` with value as an array of `values`
+25. `.value(StringChecker key, double... values)` same as 24
+26. `.value(StringChecker key, boolean... values)` same as 24
+27. `.value(StringChecker key, String... values)` same as 24
+28. `.value(String key, JsonBaseBuilder value)` matches object that contains key `key` with value that matches template `value`
+29. `.value(Pattern regex, JsonBaseBuilder value)` matches object that contains key that matches pattern `keyRegex` with value that matches template `value`
+30. `.value(StringChecker key, JsonBaseBuilder value)` matches object that contains key that matches checker `key` with value that matches template `value`
 
- 
-19. `.value(String key, JsonBaseBuilder value)` matches object that contains key `key` and value that matches template `value`
-20. `.value(Pattern regex, JsonBaseBuilder value)` matches object that contains key that matches pattern `keyRegex` and value that matches template `value`
-21. `.value(StringChecker key, JsonBaseBuilder value)` matches object that contains key that matches `key
-
+`StringChecker` is a functional interface that takes a `String` key and returns a boolean. If it returns true, the match is considered successful. For example checker `key -> key.length() < 10` would match a key that has a length fewer than 10 characters.
 
 To test the following JSON object:
 ```
@@ -75,8 +82,10 @@ Available methods to create array template:
 6. `isArray(double... values)` same as 5
 7. `isArray(boolean... values)` same as 5
 8. `isArray(String... values)` same as 5
-9. `isArray(ArrayLengthChecker lengthChecker)` matches an array whose length matches `lengthChecker`. For example `isArray(len -> len < 10)` matches an array with less than 10 elements.
-10. `isArray(ArrayLengthChecker lengthChecker, JsonBaseBuilder itemsTemplate)` matches an array whose length matches `lengthChecker` and items match `itemsTemplate` template.
+9. `isArray(ArrayLengthChecker lengthChecker)` matches an array whose length matches `lengthChecker`
+10. `isArray(ArrayLengthChecker lengthChecker, JsonBaseBuilder itemsTemplate)` matches an array whose length matches `lengthChecker` and items match `itemsTemplate` template
+
+`ArrayLengthChecker` is a functional interface that takes a integer key and returns a boolean. If it returns true, the match is considered successful. For example checker `len -> len < 10` would match an array with less than 10 elements.
 
 Available methods to configure array template:
 1. `.item(int value)` matches array whose next element is equal to `value`
