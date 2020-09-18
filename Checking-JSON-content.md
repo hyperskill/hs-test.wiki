@@ -1,6 +1,6 @@
 ### About
 
-The testing library provides a powerful tool to test JSON objects based on static `expect` method described in the [Presentation error section](https://github.com/hyperskill/hs-test/wiki/Presentation-error). To test JSON, you need to write `expect(string).asJson().check(template)`
+The testing library provides a powerful tool to test JSON objects based on static `expect` method described in the [Presentation error section](https://github.com/hyperskill/hs-test/wiki/Presentation-error). To test JSON, you need to write `expect(string).asJson().check(template)`. After checking you are guaranteed to have correct JSON because otherwise testing library will throw `Wrong answer` automatically.
 
 ### Creating templates
 
