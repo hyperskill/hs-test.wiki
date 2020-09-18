@@ -4,14 +4,21 @@ The testing library provides a powerful tool to test JSON objects based on stati
 
 ### Creating templates
 
+All the static methods you need are located in `org.hyperskill.hstest.testing.expect.json.JsonChecker` class. It is recommended to statically import all you need from there. If you want to use regular expression patterns to check string values, you may want to statically import method `compile` as well.
+
+```
+import static java.util.regex.Pattern.compile;
+import static org.hyperskill.hstest.testing.expect.json.JsonChecker.*;
+```
+
 You can create templates with the following methods:
 1. `any()` matches any object, array, number, or null.
 2. `isObject(...)` matches JSON object
 3. `isArray(...)` matches JSON array
 4. `isString(...)` matches JSON string
 5. `isNumber(...)` matches JSON number
-6. `isInteger(...)` matches JSON number that can be presented as an integer
-7. `isDouble(...)` matches JSON number that can be presented as a double
+6. `isInteger(...)` matches JSON number that can be represented as an integer
+7. `isDouble(...)` matches JSON number that can be represented as a double
 8. `isBoolean(...)` matches JSON bool
 9. `isNull()` matches JSON null
 
@@ -256,11 +263,11 @@ isObject()
         .value("mentioned", isArray(12, 34, 56))
         .value("memorable", isArray()
             .item(isObject()
-                    .value("num", isInteger(i -> i == 12 || i == 13))
-                    .value(compile("..y"), "flew high"))
+                .value("num", isInteger(i -> i == 12 || i == 13))
+                .value(compile("..y"), "flew high"))
             .item(isObject()
-                    .value("number", 23)
-                    .value("reason", "flew fast"))
+                .value("number", 23)
+                .value("reason", "flew fast"))
             .item(45)
             .item(isNull())
             .anyOtherItems()))
