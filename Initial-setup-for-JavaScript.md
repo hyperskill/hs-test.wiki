@@ -128,6 +128,8 @@ test("Test stage", async () => {
 
 As you can see, there is a lot of additional code on top of writing tests. This is a subject for simplification in the future. You need to write tests in separate lambdas inside `hs.testPage` method.
 
+The `page.on('console', msg => console.log(msg.text()));` is used to print everything user's application printed into node's stdout, so you can see it. It's useful for debugging.
+
 The test code is executed **inside the browser context**, not in the node context, so you cannot use any node functions here despite the fact that IDE shows that you can. Local variables are not shared between tests, but global variables are shared. Every test should return either `hs.correct()` or `hs.wrong(message)` and `message` will be shown to the user after the end of the test. Here's an example of 3 tests of the first stage in the `Virtual Piano` project. Notice the global variable `this.innerBodyElements` that is visible across all the tests.
 
 ``` JavaScript
