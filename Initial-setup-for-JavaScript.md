@@ -80,7 +80,8 @@ async function stageTest() {
     const browser = await puppeteer.launch({
         headless: false,
         defaultViewport: null,
-        args:['--start-maximized']
+        args:['--start-maximized', '--disable-infobar'],
+        ignoreDefaultArgs: ['--enable-automation']
     });
 
     const page = await browser.newPage();
