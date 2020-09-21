@@ -12,3 +12,4 @@
 0. **[Checking JSON](https://github.com/hyperskill/hs-test/wiki/Checking-JSON)**
 0. **[Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)**
 0. **[Testing Java Spring applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Spring-applications)**
+0. **[Testing Web React applications](https://github.com/hyperskill/hs-test/wiki/Testing-Web-React-applications)**
