@@ -6,6 +6,8 @@ In our Java testing library there is a possibility to test web backend applicati
 
 ### Spring tests
 
+If you want to develop code problems that are meant to be tested via Hyperskill's web interface then you should treat every stage as a separate individual code problem.
+
 The most convenient way to write Spring tests is to use dynamic tests. However, you're not going to start any programs, Spring server will be running all the time while all tests are executed. Dynamic tests will allow you to execute requests in a way that each request will be treated as a separate test.
 
 ### Setup Spring Boot template
