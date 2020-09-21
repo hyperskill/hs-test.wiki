@@ -218,7 +218,7 @@ To create a project with the EduTools plugin, you need to download install it fr
 
 To create a project, you need to click `File -> Learn and Teach -> Create New Hyperskill Course`
 
-<img src="https://sun2-3.userapi.com/sKun-5a1nPpxItaQpCvdxoduuVGTfWxDNbSSqw/MaZ4nScjlTc.jpg" width="400">
+<img src="https://sun2-3.userapi.com/sKun-5a1nPpxItaQpCvdxoduuVGTfWxDNbSSqw/MaZ4nScjlTc.jpg" width="700">
 
 Set the title and click `Create`.
 
