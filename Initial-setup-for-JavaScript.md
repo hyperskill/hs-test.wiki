@@ -240,6 +240,14 @@ Then, you should create a new `Task` inside this `Framework Lesson` and give it 
 
 <img src="https://sun2-3.userapi.com/cIYKB3_ZeFalEthbVy80Fw5H2jC1alKJlAJjJQ/3ToDnxa0k_8.jpg" width="700">
 
-<img src="https://sun2-3.userapi.com/cIYKB3_ZeFalEthbVy80Fw5H2jC1alKJlAJjJQ/3ToDnxa0k_8.jpg" width="700">
+<img src="https://sun9-23.userapi.com/FLG0MjW3-HfM6jg9VoDx9XkE8e_c0yBaW2jHYg/3-QeAkSLbUw.jpg" width="700">
 
+Then remove `task.js` and `hstest/test.java`, create folders `test`, `src` create files `src/index.html`, and `test/test.js` and replace the contents of these files with what was provided above. Notice, that you need to name folder and file appropriately your project theme, don't stick to `Tic-Tac-Toe`. This is just an example. You should end up with the following configuration:
 
+<img src="https://sun9-68.userapi.com/svrqBvswXeBbKN8FavWzX4jW882DDTYvY-WVpQ/QbuNl4p07u4.jpg" width="700">
+
+To create tests for the second stage, click on `Framework Lesson` named `Tic-Tac-Toe` and add a new `Task`. Name it `stage2`. Your result should look like the following:
+
+<img src="https://sun9-50.userapi.com/NGZXHu0SCKLiF7CvHD4-VUmPJOoKNJwc3x5Pew/tmK0c_wpAF0.jpg" width="700">
+
+You created an initial setup and ready to write tests!
