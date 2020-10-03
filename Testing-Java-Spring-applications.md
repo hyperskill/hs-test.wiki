@@ -18,7 +18,7 @@ Your setup so far should look like this:
 
 <img src="https://sun2-4.userapi.com/Nc-DfBFP9X-gFqdXgSCZ7yiCUTsytrSCYSZVBA/a75R4hXct_o.jpg" width="700">
 
-Every Spring application should contain its own dependencies in a separate `build.grale` file at the root of every stage. 
+Every Spring application should contain its own dependencies in a separate `build.gradle` file at the root of every stage. 
 
 Here its possible content (**Note**: currently, this is all the dependencies installed for web testing Spring applications on Hyperskill. You may use all of them or part of them, but no more if you are writing tests to be graded in web interface. Contact Hyperksill so we can add other useful dependencies)
 ```
