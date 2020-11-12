@@ -17,6 +17,7 @@ PyCharm_project_folder
     .idea
         --PyCharm internal files--
     Project_name
+    |   stage1
     |   |   module_name
     |   |       --user files--
     |   |   tests.py
