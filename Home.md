@@ -1,13 +1,13 @@
 # hs-test - table of contents
 
-Welcome to the hs-test documentation/tutorial page!
+Welcome to the `hs-test` documentation/tutorial page!
 
-hs-test is a small framework that simplifies testing educational projects for [Hyperskill](https://hyperskill.org). It is built on top of JUnit. 
+`hs-test` is a framework that simplifies testing educational projects for [Hyperskill](https://hyperskill.org). 
+There is an exact same [framework written in Python](https://github.com/hyperskill/hs-test-python) and called `hs-test-python`.
 
-It is required to use for Hyperskill projects. Main features are:
-
-* black box testing (only need to know user's main method)
-* multiple types of tests in a simple unified way (without stdin, with stdin, files, swing)
+It is required to use for Hyperskill projects. The main features are:
+* black box testing
+* multiple types of tests in a simple unified way (without stdin, with stdin, files, Swing, Spring)
 * generating learner-friendly feedback (filtering stack-traces, hints)
 
 This document is divided into the following sections:
