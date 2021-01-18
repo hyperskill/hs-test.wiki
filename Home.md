@@ -14,6 +14,8 @@ This document is divided into the following sections:
 
 0. **[Home](https://github.com/hyperskill/hs-test/wiki)**
 0. **[About](https://github.com/hyperskill/hs-test/wiki/About)**
+0. https://github.com/hyperskill/hs-test/wiki/Initial-setup
+0. -
 0. **[Life cycle](https://github.com/hyperskill/hs-test/wiki/Life-cycle)**
 0. **[Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Python)**
 0. **[Initial setup for Java, Kotlin, Scala](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Java,-Kotlin,-Scala)**
