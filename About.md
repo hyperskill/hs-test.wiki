@@ -10,7 +10,7 @@ When writing a project, the student has **no restrictions** on the name of class
 
 Testing methods that rely on the existence of some methods and classes are not applicable here (for example, unit testing). We don't know what methods and what classes the student uses, we can't force the student to implement special classes with special methods or implement the provided interfaces so that we can test them with a large number of unit tests.
 
-These classes and interfaces that students should implement prevent them from inventing their own solution for the project, and these methods and classes tell them the right solution. And to become a programmer you have to learn how to come up with solutions yourself.
+These classes and interfaces that students should implement prevent them from inventing their own solution for the project, and tell them the right solution. And to become a programmer you have to learn how to come up with solutions yourself.
 
 ### About testing
 
