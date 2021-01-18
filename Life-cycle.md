@@ -1,3 +1,5 @@
+[OBSOLETE]
+
 ### General testing process
 
 You can see the abstract testing algorithm in the code block below.
