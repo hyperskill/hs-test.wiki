@@ -97,7 +97,7 @@ Idea_project
     |   |       TicTacToeTest.java
 ```
 
-The file `Main.*` can contain some initial code for the student. He'll see it the first time he opens the project. Usually, this file looks like this for a student when opening a project for the first time:
+The file `Main.*` can contain some initial code for the student. They'll see it the first time they open the project. Usually, this file looks like this for a student when opening a project for the first time:
 
 Main.java:
 ```java
