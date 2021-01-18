@@ -6,7 +6,7 @@ It is recommended to read the [algorithm to write an awesome project on Hyperski
 
 ### About project
 
-When writing a project, the student has **no restrictions** on the name of classes, on the name of methods, on interfaces to be implemented, on classes to be inherited. Theoretically, the student can write the whole project code inside the main method but considering the complexity of some projects, it is difficult to achieve. Often, students create a dozen classes to solve a project, and the main method has one line left. Anyway, all we know about the student code is the entry point, the **main method**.
+When writing a project, the student has **no restrictions** on the name of classes, on the name of methods, on interfaces to be implemented, on classes to be inherited. Theoretically, the student can write the whole project code inside the main method but considering the complexity of some projects, it is difficult to achieve. Often, students create a dozen classes to solve a project, and the main method has one line left.
 
 Testing methods that rely on the existence of some methods and classes are not applicable here (for example, unit testing). We don't know what methods and what classes the student uses, we can't force the student to implement special classes with special methods or implement the provided interfaces so that we can test them with a large number of unit tests.
 
@@ -14,4 +14,4 @@ These classes and interfaces that students should implement prevent them from in
 
 ### About testing
 
-So, lyrics aside, as you may have noticed, all Hyperskill projects are tested using the **black-box** method. Each test runs the main method, it is executed, and then it is verified that everything has gone well. We will discuss the different methods of checking in the following sections.
+So, lyrics aside, as you may have noticed, all Hyperskill projects are tested using the **black-box** method. Each test runs the main method, it is executed, and while it is executed or thereafter it is verified that everything has gone well. We will discuss the different methods of checking in the following sections.
