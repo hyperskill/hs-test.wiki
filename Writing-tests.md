@@ -144,8 +144,30 @@ You can change the ordering by providing `order` integer argument into a `@Dynam
 Examples:
 ```java
 @DynamicTest(order = -5)
-@DynamicTest(order = 0)
+@DynamicTest(order = 3)
 ```
+
+### Time limit
+
+You can set a time limit for the test by providing `limeLimit` integer argument into a `@DynamicTest` annotation. The value is expected to be in milliseconds. The default value is 15000 (exactly 15 seconds). You can set it to 0 or negative values to disable the time limit completely.
+
+Examples:
+```java
+@DynamicTest(timeLimit = 10000)
+@DynamicTest(timeLimit = 0)
+```
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
