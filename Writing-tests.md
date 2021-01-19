@@ -29,6 +29,11 @@ Example:
 public class TicTacToeTest extends StageTest { }
 ```
 
+In Koltin you are required to pass generic argument, so you can use `Any`.
+```kotlin
+class TicTacToeTest : StageTest<Any>() { }
+```
+
 ## CheckResult
 
 Locations of newly mentioned classes:\
@@ -68,17 +73,23 @@ Locations of newly mentioned classes:\
 
 These classes are very useful if you want to finish testing being deep into several methods. It can be useful if you are under a lot of methods and don't want to continue checking everything else. For example, by parsing the user's output which is obviously should be done in a separate method because it should be called from different tests.
 
-Throwing `WrongAnswer` exception will be treated like returning `CheckResult.wrong(...)` object. It can be used often. It is recommended to use this class everywhere instead of `CheckResult.wrong(...)` because \
+Throwing `WrongAnswer` exception will be treated like returning `CheckResult.wrong(...)` object. It can be used often. It is recommended to use this class everywhere instead of `CheckResult.wrong(...)`
 
-Throwing `TestPassed` exception will be treated like returning `CheckResult.correct()` object. It is used rarely because throwing an exception implies not checking 
+Throwing `TestPassed` exception will be treated like returning `CheckResult.correct()` object. It is used rarely.
 
-
+Examples:
+```java
+throw new WrongAnswer("Count should be 42, found " + count);
+throw new TestPassed();
+```
 
 ## DynamicTest
 
 Locations of newly mentioned classes:\
 `org.hyperskill.hstest.dynamic.DynamicTest`\
 `org.hyperskill.hstest.dynamic.input.DynamicTesting`
+
+### Declaration
 
 The most important class for you is actually an annotation `@DynamicTest` - it marks the method as a test for the `hs-test` library. It's like a `@Test` annotation in `JUnit`. The class can be applied not only to methods but to a variable `DynamicTesting` or to an array `DynamicTesting[]`. This method should return `CheckResult` object.
 
@@ -108,12 +119,33 @@ Array declaration:
 DynamicTesting[] tests = {
     () -> CheckResult.correct(),
     CheckResult::correct,
-    () -> CheckResult.wrong("Feedback")
+    () -> CheckResult.wrong("Feedback"),
+    () -> {
+        if (count != 42) {
+            throw new WrongAnswer("Count should be 42, found " + count);
+        }
+        return correct();
+    }
 };
 ```
 
+### Ordering
 
+All tests are ordered by *their name*. Since JVM stores all variables and methods in arbitrary order this approach is used to guarantee the same order of tests. The names are compared with number-awareness: all numbers inside a method/variable name are compared as numbers, not as strings.
 
+Examples of comparison:\
+`test` < `test1`\
+`test1` < `test2`\
+`test2` < `test10`\
+`test_2_work` < `test_10_work`
+
+You can change the ordering by providing `order` integer argument into a `@DynamicTest` annotation. The default value is `0`, you can set it to be lower or higher. Tests with the lower order value will be tested before ones with the higher order value. If two tests have the same order, they will be ordered by their name by the algorithm described above.
+
+Examples:
+```java
+@DynamicTest(order = -5)
+@DynamicTest(order = 0)
+```
 
 
 
