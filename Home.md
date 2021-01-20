@@ -1,5 +1,3 @@
-# hs-test - table of contents
-
 Welcome to the `hs-test` documentation/tutorial page!
 
 `hs-test` is a framework that simplifies testing educational projects for [Hyperskill](https://hyperskill.org).\
