@@ -1,3 +1,18 @@
+## Table of contents
+1. [About](#About)
+2. [General testing process](#General-testing-process)
+    1. [generate](#generate)
+    2. [run](#run)
+    3. [check](#check)
+3. [TestCase class](#TestCase-class)
+    1. [Input](#Input)
+    2. [Arguments](#Arguments)
+    3. [Files](#Files)
+    4. [Time limit](#Time-limit)
+    5. [Attach](#Attach)
+4. [Generate method](#Generate-method)
+5. [Check method](#Check-method)
+
 ## About
 
 In the `hs-test` library, tests are a set of test cases. One test case is an object of the `TestCase` class. The `generate` method should generate a list of objects of the `TestCase` class and return it. It's a low-level mechanism of writing tests.
