@@ -959,19 +959,3 @@ class TestUserProgram(StageTest):
 if __name__ == '__main__':
     TestUserProgram('user.program').run_tests()
 ```
-
-# Old info
-
-Until now, you've been dealing with tests with static input. Static input means that all input is determined before the user program starts. But there are some disadvantages to this approach:
-
-Sometimes it is not known in advance what to input to the program. For example, if the user's program is a game, then it should be played depending on what is happening in the game at the moment. For example, playing Tic-Tac-Toe, the computer makes a move that is unknown in advance, and the user must enter the coordinates of an empty cell that is also unknown in advance, especially if you are close to the end of the game.
-
-Also, the approach to testing the whole output where this output is presented as one big string is very error-prone. The user can write a program in such a way that it will be difficult to divide it into logical parts to be tested.
-
-These two concerns led to the creation of a new method in program testing called **dynamic testing**.
-
-Dynamic testing has some benefits over tests with static input:
-1) You are able to test small parts of the output compared to checking the whole output. Parsing the whole output to determine if the program written correctly may be more error-prone rather than parsing small pieces of the output.
-2) Some programs aren't testable with static input because the input may be dependent on the previous output (for example, Tic-Tac-Toe game).
-
-There are 2 dynamic testing approaches now, **dynamic input** and **dynamic method**. The second is a more developed version of the first.
