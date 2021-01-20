@@ -16,6 +16,7 @@ This document is divided into the following sections:
 0. **[About](https://github.com/hyperskill/hs-test/wiki/About)**
 0. https://github.com/hyperskill/hs-test/wiki/Initial-setup
 0. https://github.com/hyperskill/hs-test/wiki/Writing-tests
+0. https://github.com/hyperskill/hs-test/wiki/Guidelines-for-writing-tests
 0. -
 0. **[Life cycle](https://github.com/hyperskill/hs-test/wiki/Life-cycle)**
 0. **[Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Python)**
