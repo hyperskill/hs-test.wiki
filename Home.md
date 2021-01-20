@@ -14,12 +14,11 @@ This document is divided into the following sections:
 
 0. **[Home](https://github.com/hyperskill/hs-test/wiki)**
 0. **[About](https://github.com/hyperskill/hs-test/wiki/About)**
-0. https://github.com/hyperskill/hs-test/wiki/Initial-setup
-0. https://github.com/hyperskill/hs-test/wiki/Writing-tests
-0. https://github.com/hyperskill/hs-test/wiki/Guidelines-for-writing-tests
-0. https://github.com/hyperskill/hs-test/wiki/Outcomes-of-testing
-0. https://github.com/hyperskill/hs-test/wiki/Generating-and-checking
-0. -
+0. **[Initial setup](https://github.com/hyperskill/hs-test/wiki/Initial-setup)**
+0. **[Writing tests](https://github.com/hyperskill/hs-test/wiki/Writing-tests)**
+0. **[Guidelines for writing tests](https://github.com/hyperskill/hs-test/wiki/Guidelines-for-writing-tests)**
+0. **[Outcomes of testing](https://github.com/hyperskill/hs-test/wiki/Outcomes-of-testing)**
+0. **[Generating and checking](https://github.com/hyperskill/hs-test/wiki/Generating-and-checking)**
 0. **[Presentation error](https://github.com/hyperskill/hs-test/wiki/Presentation-error)**
 0. **[Checking JSON](https://github.com/hyperskill/hs-test/wiki/Checking-JSON)**
 0. **[Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)**
