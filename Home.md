@@ -2,7 +2,7 @@
 
 Welcome to the `hs-test` documentation/tutorial page!
 
-`hs-test` is a framework that simplifies testing educational projects for [Hyperskill](https://hyperskill.org). 
+`hs-test` is a framework that simplifies testing educational projects for [Hyperskill](https://hyperskill.org).\
 There is an exact same [framework written in Python](https://github.com/hyperskill/hs-test-python) and called `hs-test-python`.
 
 It is required to use for Hyperskill projects. The main features are:
