@@ -1,6 +1,13 @@
 ### About
 
-In the `hs-test` library, tests are a set of test cases. One test case is an object of the `TestCase` class. The `generate` method should generate a list of objects of the `TestCase` class and return it.
+In the `hs-test` library, tests are a set of test cases. One test case is an object of the `TestCase` class. The `generate` method should generate a list of objects of the `TestCase` class and return it. It's a low-level mechanism of writing tests.
+
+In the previous sections, you saw tests with dynamically generated input, but it is possible to create tests with static predetermined input. If the program to test is rather simple you can use this kind of tests to check it.
+
+Dynamic testing has some benefits over tests with static input:
+
+1) You are able to test small parts of the output compared to checking the whole output. Parsing the whole output to determine if the program written correctly may be more error-prone rather than parsing small pieces of the output.
+2) Some programs aren't testable with static input because the input may be dependent on the previous output (for example, Tic-Tac-Toe game).
 
 ### TestCase class
 
