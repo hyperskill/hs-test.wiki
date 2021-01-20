@@ -92,7 +92,7 @@ Locations of newly mentioned classes:\
 `org.hyperskill.hstest.exception.outcomes.WrongAnswer`\
 `org.hyperskill.hstest.exception.outcomes.TestPassed`
 
-These classes are very useful if you want to finish testing being deep into several methods. It can be useful if you are under a lot of methods and don't want to continue checking everything else. For example, by parsing the user's output which is obviously should be done in a separate method because it should be called from different tests.
+These exceptions are very useful if you want to finish testing being deep into several methods. It can be useful if you are under a lot of methods and don't want to continue checking everything else. For example, by parsing the user's output which is obviously should be done in a separate method because it should be called from different tests.
 
 Throwing `WrongAnswer` exception will be treated like returning `CheckResult.wrong(...)` object. It can be used often. It is recommended to use this class everywhere instead of `CheckResult.wrong(...)`
 
@@ -258,7 +258,7 @@ CheckResult test(int x, String message) {
 
 ### Repeating
 
-You can run the same test multiple times by providing `repeat` integer argument into a `@DynamicTest` annotation. By default, this value is equal to `1`. If the `data` argument is present, test will be repeated for every parametrization value. You can disable the test by setting this argument to `0`.
+You can run the same test multiple times by providing `repeat` integer argument into a `@DynamicTest` annotation. By default, this value is equal to `1`. If the `data` argument is present, the test will be repeated for every parametrization value. You can disable the test by setting this argument to `0`.
 
 Examples:
 
@@ -293,9 +293,9 @@ Locations of newly mentioned classes:\
 
 ### Initializing
 
-Class `TestedProgram` is used to store the user's program and execute it. You should create instances of this class only inside a test. You don't need to provide any link to the user program's main mathod or class: it will be done automatically. The `hs-test` library will search for the class with the main method among all the classes the user has written.
+Class `TestedProgram` is used to store the user's program and execute it. You should create instances of this class only inside a test. You don't need to provide any link to the user program's main method or class: it will be done automatically. The `hs-test` library will search for the class with the main method among all the classes the user has written.
 
-In case there are 0 or more than 1 main method the testing will fail with the useful feedback to the user suggesting to check main methods of their programs.
+In case there is 0 or more than 1 main method the testing will fail with the useful feedback to the user suggesting to check main methods of their programs.
 
 ```java
 @DynamicTest
@@ -305,7 +305,7 @@ CheckResult test() {
 }
 ```
 
-Sometimes the project requires to have more than 1 main method (for example, chat with server and client both having main method). For this, you need to pass a string to the construcor representing a package where to search for the main method. The search is done recursively, considering inner packages also.
+Sometimes the project requires to have more than 1 main method (for example, chat with server and client both having the main method). For this, you need to pass a string to the constructor representing a package where to search for the main method. The search is done recursively, considering inner packages also.
 
 ```java
 @DynamicTest
@@ -318,15 +318,13 @@ CheckResult test() {
 
 ### Starting tested program
 
-Creating `TestedProgram` instance the user's program won't be started. Moreover, despite having already analyzed user's program for existence of the main method, all the classes user has written won't be initialized: all classes' static members won't be instantizted and no static blocks in these classes will be executed.
+Creating `TestedProgram` instance the user's program won't be started. Moreover, despite having already analyzed the user's program for the existence of the main method, all the classes the user has written won't be initialized: all classes' static members won't be instantiated and no static blocks in these classes will be executed.
 
-Every instance of `TestedProgram` uses a separate own instance of custom `ClassLoader` to load user's classes to Java's memory. It means, that every test will trigger initialization of static members and execution of classes' static blocks. This ensures that every test will be run like it is being run for the first time, and the result of the test can be repeated by manually running the user's program.
+Every instance of `TestedProgram` uses a separate own instance of custom `ClassLoader` to load the user's classes to Java's memory. It means, that every test will trigger initialization of static members and execution of classes' static blocks. This ensures that every test will be run like it is being run for the first time, and the result of the test can be repeated by manually running the user's program.
 
 Note that if some test runs two programs simultaneously (client and server) they cannot interact in any way because they were initialized by different `ClassLoader`s: server will see empty fields in client's classes and client will see empty fields in server's classes. Much like in real life, when these two programs will be run on different computers.
 
-To start tested program, you need to invoke either `.start(...)` or `.startInBackground(...)` methods. The first one is used almost all the time and the second one is used rarely. You can pass command-line arguments to the tested program as the parameters of these methods. The execution of the test will pause at this point and user's program will be launched. It will be run until it requests an input. After that it will be paused and execution of the test resumes. The `.start(...)` method will return the output user's program printed before requesting an input.
-
-
+To start tested program, you need to invoke either `.start(...)` or `.startInBackground(...)` methods. The first one is used almost all the time and the second one is used rarely. You can pass command-line arguments to the tested program as the parameters of these methods. The execution of the test will pause at this point and user's program will be launched. It will be run until it requests input. After that, it will be paused and the execution of the test resumes. The `.start(...)` method will return the output user's program printed before requesting an input.
 
 Example:
 ```java
@@ -352,7 +350,7 @@ Let's discuss the code above step by step.
 1. The `new TestedProgram()` part will search the user's program for the main method and that's it.
 2. The `pr.start("Hello", "World!")` will start the user's program with two command-line arguments: `"Hello"` and `"World!"`. Then the execution of the test pauses.
 3. The user's program starts to execute. The `System.out.println(args[0] + " " + args[1])` will print to the `System.out` the text `"Hello World!\n"`. This text will be saved by the `hs-test`.
-4. The `new Scanner(System.in).nextLine()` will request an input which is not determined at the moment, so the execution of the user's program pauses and the execution of the test resumes.
+4. The `new Scanner(System.in).nextLine()` will request an input that is not determined at the moment, so the execution of the user's program pauses and the execution of the test resumes.
 5. The `pr.start("Hello", "World!")` will return output that was collected while the program was running. So the `output` variable will be equal to `"Hello World!\n"`.
 
 Example 2:
@@ -370,24 +368,24 @@ class Main {
 @DynamicTest
 CheckResult test() {
     TestedProgram pr = new TestedProgram();
-    String output = pr.startInBackground("Hello", "World!");
+    pr.startInBackground("Hello", "World!");
     ...
 }
 ```
 
 The only difference with the previous example is that we use `.startInBackground(...)` method instead of `.start(...)`. The execution differences are:
-1. It returns to the test execution immediately and tested program will be executed in parallel (note that in the previous example everything is executed consecutively).
-2. `output` variable will be empty.
+1. It returns to the test execution immediately and the tested program will be executed in parallel (note that in the previous example everything is executed consecutively).
+2. The method returns nothig because it is declared as `void`.
 
 We consider ways to extract output from the program that runs in the background later.
 
 ### Executing tested program
 
-After returning from the `.start(...)` method you need to generate input for the user's program and pass it to the program using the `.execute(...)` method. As the `.start(...)` method, the `.execute(...)` method will pause test execution and contunue the user's program until it runs out of input. After that, the user's program will be paused and the execution of the test resumes. The `.execute(...)` method will return output that the user's program was printed in this period.
+After returning from the `.start(...)` method you need to generate input for the user's program and pass it to the program using the `.execute(...)` method. As the `.start(...)` method, the `.execute(...)` method will pause test execution and continue the user's program until it runs out of input. After that, the user's program will be paused and the execution of the test resumes. The `.execute(...)` method will return output that the user's program was printed in this period.
 
-Additionally, `.start(...)` and `.execute(...)` methods will return output not only in case the user's program requests additional input, but also in case of finishing the user's program. If case of additional `.execute(...)` call on this tested program the execution will immediately fail and user will see feedback `Program is finished too early. Additional input request was expected`.
+Additionally, `.start(...)` and `.execute(...)` methods will return output not only in case the user's program requests additional input, but also in case of finishing the user's program. If case of additional `.execute(...)` call on this tested program the execution will immediately fail and the user will see feedback `Program is finished too early. Additional input request was expected`.
 
-Use `.isFinished()` method to check is the program is finished or not. You can also call `.stop()` to terminate the user's program but it's not required to do so: every `TestedProgram` instance that was started will be stopped anyway after the end of the test.
+Use `.isFinished()` method to check if the program is finished or not. You can also call `.stop()` to terminate the user's program but it's not required to do so: every `TestedProgram` instance that was started will be stopped anyway after the end of the test.
 
 Example:
 ```java
@@ -439,11 +437,11 @@ Let's discuss the code above step by step following step #5 from the example in 
 9. Then the user's program resumes and outputs `"Life"`. After that the program requests additional input which is undetermined. Thus, the user's program pauses and the execution of the test resumes.
 10. The `pr.execute("42")` returns `"Life\n"` and processed to be `"life"` using `.toLowerCase().trim()` methods. Actually, it is a good idea to process lowercased and trimmed output strings because more formally correct solutions will pass these tests. Tests should not check the output too strictly and should allow some degree of freedom especially in parts where it's not so important.
 11. The `pr.execute("Line1\nLine2\nline3\n")` passes 3 lines to the user's program. And returns only when the user's program consumes all 3 lines (or exits).
-12. The further checking contunues the same way.
+12. The further checking continues the same way.
 
 ### Working with background programs
 
-You can create a background program by launching it using method `.startInBackground(...)`. But actually, you can move tested program to the background by calling method `.goBackground()`. Upon calling this method:
+You can create a background program by launching it using the method `.startInBackground(...)`. But actually, you can move the tested program to the background by calling the method `.goBackground()`. Upon calling this method:
 
 1. It immediately returns to the test method.
 2. The user's program continues its execution in parallel. But it will still wait for the input since it was waiting before this call. The difference is that after the following `.execute(...)` call it won't wait for the user's program and returns immediately.
@@ -455,15 +453,15 @@ The other method does the opposite: it's called `.stopBackground()`. Upon callin
 
 Use `.isInBackground()` to check if the program is executing in the background or not.
 
-If the tested program executes in the background, `.startInBackground(...)` call and any `.execute(...)` call will return immediately and return an empty string. The only way to retrieve user's program output is to call `.getOutput()` method which will return output that was collected since the previous `.getOutput()` call.
+If the tested program executes in the background, `.startInBackground(...)` call and any `.execute(...)` call will return immediately and return an empty string. The only way to retrieve the user's program output is to call `.getOutput()` method which will return the output that was collected since the previous `.getOutput()` call.
 
 You can use `.getOutput()` call if the program not in the background also. If will return output that was printed since the last `.execute(...)` call. It might not be empty because the user's program can print some text in a separate thread. It will always be empty in case the user's program is single-threaded.
 
-If the user's program is running in the background and not waiting for the input, any `.execute(...)` call will fail the testing and `hs-test` library will blame the test author for such outcome. To be sure that the user's program waits for the output use the `.isWaitingInput()` method. Alternatively, you can use `.stopBackground()` and `.goBackground()` calls consecutively.
+If the user's program is running in the background and not waiting for the input, any `.execute(...)` call will fail the testing and `hs-test` library will blame the test author for such an outcome. To be sure that the user's program waits for the output use the `.isWaitingInput()` method. Alternatively, you can use `.stopBackground()` and `.goBackground()` calls consecutively.
 
 ### Working with output more effectively
 
-Sometimes, you need to check output once after a several `.execute(...)` calls. The only way to achieve that is to collect output after every `.execute(...)` call and it can be inconvenient and error-prone. It could be done in the following way:
+Sometimes, you need to check output once after several `.execute(...)` calls. The only way to achieve that is to collect output after every `.execute(...)` call and it can be inconvenient and error-prone. It could be done in the following way:
 
 ```java
 output = pr.execute(...)
@@ -476,7 +474,7 @@ if (?) {
 check(output)
 ```
 
-Also, sometimes tested program uses background threads to print some information and it just so happens that input request was performed just before such output, so `.exexute(...)` call won't return such line but tests expect it to do so. Sometimes this output will be returned inside the `.execute(...)` statement, sometimes you should call `.getOutput()` to get output that was printed after the last `.execute(...)` call.
+Also, sometimes the tested program uses background threads to print some information and it just so happens that input request was performed just before such output, so `.exexute(...)` call won't return such line but tests expect it to do so. Sometimes this output will be returned inside the `.execute(...)` statement, sometimes you should call `.getOutput()` to get output that was printed after the last `.execute(...)` call.
 
 The `hs-test` library guarantees that the sum of all `.start(...)`, `.execute(...)`, `.getOutput()` calls will result in a single output with no duplicate lines or characters, so one outputted character must appear only once among these calls. But as was demonstrated above, sometimes it is really hard to determine which call contains a result you need to check.
 
@@ -718,7 +716,7 @@ public class TestUserProgram extends StageTest<String> {
 
 It is now ***deprecated***. So, don't write the tests using the methods described below, use this information just to understand the tests that were written in such a way.
 
-Dynamic input is based on a set of dynamic functions that are called in the process of user's program execution. When the user's program asks for input and there is no input left, the next dynamic function is called to which the output the program has printed from the previous dynamic function call is passed.
+Dynamic input is based on a set of dynamic functions that are called in the process of the user's program execution. When the user's program asks for input and there is no input left, the next dynamic function is called to which the output the program has printed from the previous dynamic function call is passed.
 
 To add a dynamic function to the set in Java you need to call `.addInput(..)` which takes a function that takes a `String` (it's user's program output so far printed) and in Python, you need to pass a list of dynamic functions as the `stdin` parameter. 
 
@@ -973,7 +971,7 @@ Also, the approach to testing the whole output where this output is presented as
 These two concerns led to the creation of a new method in program testing called **dynamic testing**.
 
 Dynamic testing has some benefits over tests with static input:
-1) You are able to test small parts of the output compared to checking the whole output. Parsing whole output to determine if the program written correctly may be more error-prone rather than parsing small pieces of the output.
+1) You are able to test small parts of the output compared to checking the whole output. Parsing the whole output to determine if the program written correctly may be more error-prone rather than parsing small pieces of the output.
 2) Some programs aren't testable with static input because the input may be dependent on the previous output (for example, Tic-Tac-Toe game).
 
 There are 2 dynamic testing approaches now, **dynamic input** and **dynamic method**. The second is a more developed version of the first.
