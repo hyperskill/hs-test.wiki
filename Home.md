@@ -10,6 +10,8 @@ It is required to use for Hyperskill projects. The main features are:
 * multiple types of tests in a simple unified way (without stdin, with stdin, files, Swing, Spring)
 * generating learner-friendly feedback (filtering stack-traces, hints)
 
+Make sure to read [guidelines for writing tests](https://github.com/hyperskill/hs-test/wiki/Guidelines-for-writing-tests).
+
 This document is divided into the following sections:
 
 0. **[Home](https://github.com/hyperskill/hs-test/wiki)**
