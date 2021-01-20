@@ -19,8 +19,6 @@ This document is divided into the following sections:
 0. https://github.com/hyperskill/hs-test/wiki/Guidelines-for-writing-tests
 0. -
 0. **[Life cycle](https://github.com/hyperskill/hs-test/wiki/Life-cycle)**
-0. **[Initial setup for Python](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Python)**
-0. **[Initial setup for Java, Kotlin, Scala](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Java,-Kotlin,-Scala)**
 0. **[Initial setup for JavaScript](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-JavaScript)**
 0. **[Generating and checking](https://github.com/hyperskill/hs-test/wiki/Generating-and-checking)**
 0. **[Different check methods](https://github.com/hyperskill/hs-test/wiki/Different-check-methods)**
