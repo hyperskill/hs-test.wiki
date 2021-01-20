@@ -20,7 +20,6 @@ This document is divided into the following sections:
 0. https://github.com/hyperskill/hs-test/wiki/Outcomes-of-testing
 0. https://github.com/hyperskill/hs-test/wiki/Generating-and-checking
 0. -
-0. **[Different check methods](https://github.com/hyperskill/hs-test/wiki/Different-check-methods)**
 0. **[Presentation error](https://github.com/hyperskill/hs-test/wiki/Presentation-error)**
 0. **[Checking JSON](https://github.com/hyperskill/hs-test/wiki/Checking-JSON)**
 0. **[Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)**
