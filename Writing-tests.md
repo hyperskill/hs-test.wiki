@@ -1,7 +1,6 @@
 # Table of contents
-1. [Table of contents](#table-of-contents)
-2. [General testing process](#general-testing-process)
-3. [Essential classes](#essential-classes)
+1. [General testing process](#general-testing-process)
+2. [Essential classes](#essential-classes)
     1. [StageTest](#stagetest)
     2. [CheckResult](#checkresult)
     3. [WrongAnswer, TestPassed](#wronganswer-testpassed)
@@ -17,8 +16,8 @@
         3. [Executing tested program](#Executing-tested-program)
         4. [Working with background programs](#Working-with-background-programs)
         5. [Working with output more effectively](#Working-with-output-more-effectively)
-4. [Complex example](#Complex-example)
-5. [Dynamic input](#Dynamic-input)
+3. [Complex example](#Complex-example)
+4. [Dynamic input](#Dynamic-input)
 
 # General testing process
 
