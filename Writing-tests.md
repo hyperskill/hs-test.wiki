@@ -1,3 +1,25 @@
+# Table of contents
+1. [Table of contents](#table-of-contents)
+2. [General testing process](#general-testing-process)
+3. [Essential classes](#essential-classes)
+    1. [StageTest](#stagetest)
+    2. [CheckResult](#checkresult)
+    3. [WrongAnswer, TestPassed](#wronganswer-testpassed)
+    4. [DynamicTest](#dynamictest)
+        1. [Declaration](#Declaration)
+        2. [Ordering](#Ordering)
+        3. [Time limit](#Time-limit)
+        4. [Data parameterization](#Data-parameterization)
+        5. [Repeating](#Repeating)
+    5. [TestedProgram](#TestedProgram)
+        1. [Initializing](#Initializing)
+        2. [Starting tested program](#Starting-tested-program)
+        3. [Executing tested program](#Executing-tested-program)
+        4. [Working with background programs](#Working-with-background-programs)
+        5. [Working with output more effectively](#Working-with-output-more-effectively)
+4. [Complex example](#Complex-example)
+5. [Dynamic input](#Dynamic-input)
+
 # General testing process
 
 You can see the abstract testing algorithm in the code block below.
