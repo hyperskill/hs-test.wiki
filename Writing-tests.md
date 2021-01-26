@@ -233,7 +233,7 @@ Object[][] array = {
 };
 
 @DynamicTest(data = "array")
-CheckResult test(int x) {
+CheckResult test(int[] x) {
     ...
 }
 ```
