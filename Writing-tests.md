@@ -777,11 +777,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class TestUserProgram extends StageTest<String> {
-
-    public TestUserProgram() {
-        super(Main.class);
-    }
-
     @Override
     public List<TestCase<String>> generate() {
         return Arrays.asList(
