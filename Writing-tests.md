@@ -718,7 +718,7 @@ It is now ***deprecated***. So, don't write the tests using the methods describe
 
 Dynamic input is based on a set of dynamic functions that are called in the process of the user's program execution. When the user's program asks for input and there is no input left, the next dynamic function is called to which the output the program has printed from the previous dynamic function call is passed.
 
-To add a dynamic function to the set in Java you need to call `.addInput(..)` which takes a function that takes a `String` (it's user's program output so far printed) and in Python, you need to pass a list of dynamic functions as the `stdin` parameter. 
+To add a dynamic function to the set in Java you need to call `.addInput(..)` which takes a function that takes a `String` (it's user's program output so far printed). 
 
 A dynamic function may:
 - Return a `String`, which is considered to be the next input to be passed to the user's program.
@@ -742,23 +742,6 @@ new TestCase<String>()
     .addInput(5, out -> out + "input4")    // Returns 'out + "input4"' 5 times
     .addInput(String::toLowerCase)         // Returns out.toLowerCase() once
     .addInput(-1, this::testFunc);         // Returns this.testFunc(out) infinitely (the following dynamic functions will never be executed)
-```
-
-Python
-```python
-TestCase(
-    stdin=[
-        "input1",                          # Just returns "input1" as the next input once
-        (12, "func2"),                     # Just returns "input2" as the next input 12 times
-        lambda output: \                   # Returns "input3" in case user's program printed "hello" before requesting this input
-            CheckResult.wrong("Greet the user!") \
-            if "hello" not in output.lower().strip() \
-            else "input3",
-        (5, lambda out: out + "input4"),  # Returns 'out + "input4"' 5 times
-        str.lower,                        # Returns str.lower(out) once (same as out.lower())
-        (-1, self.test_func)              # Returns self.testFunc(out) infinitely (the following dynamic functions will never be executed)
-    ]
-)
 ```
 
 Let's see a more complex example:
@@ -867,95 +850,4 @@ public class TestUserProgram extends StageTest<String> {
         return CheckResult.correct();
     }
 }
-```
-
-User's program in Python:
-```python
-1   # some code that print something
-2   
-3   num = int(input())
-4   
-5   # some code that process input and print something
-6   
-7   line = input()
-8   
-9   # some code that process input and print something
-10  # ...
-```
-
-Test in Python (see comments for explanations):
-```python
-from hstest.check_result import CheckResult
-from hstest.stage_test import StageTest
-from hstest.test_case import TestCase
-
-
-class TestUserProgram(StageTest):
-
-    def generate(self) -> List[TestCase]:
-        return [
-            TestCase(stdin=[self.func1, self.func2])
-        ]
-
-    def func1(self, output):
-        # This output is from the start of the program
-        # execution till the first input (lines 1, 2)
-        output = output.lower()
-
-        if "hello" not in output:
-            # You can return CheckResult object and
-            # the execution will stop immediately
-            return CheckResult.wrong(
-                "Your program should greet the user " +
-                "with the word \"Hello\"")
-        
-        if "input" not in output:
-            # You can raise WrongAnswer exception here also,
-            # like in the 'check' method 
-            # (will be possible after 3.0 release)
-            raise WrongAnswer(
-                 "Your program should ask the user " +
-                 "to print something (output the word \"input\")")
-
-        # If you want to continue to execute the user's program
-        # you should return an input as a string.
-        # You can return multiple lines, in this case
-        # the next dynamic input function will be invoked only when
-        # all the lines will be consumed by the user's program
-        # and additional input will be requested.
-        return "42"
-
-    def func2(self, output):
-        # This output is from the first input input
-        # till the second input (lines 3, 4, 5, 6)
-        output = output.lower()
-
-        if '42' in output:
-            # You may also want to stop execution but indicate
-            # that the user's program is correct on this test
-            return CheckResult.correct()
-
-        if '4+2' in output:
-            # You can raise TestPassed exception here also
-            # like in the 'check' method to indicate
-            # that the user's program is correct on this test
-            # (will be possible after 3.0 release)
-            raise TestPassed()
-
-        return "line1\nline2"
-
-    def check(self, reply: str, attach: Any) -> CheckResult:
-        # If no CheckResult object was returned or no exception was raised
-        # from every invoked dynamic input function then 'check'
-        # method is still invoked. "reply" variable contains all the output
-        # the user's program printed.
-
-        if len(reply.strip().split()) != 4:
-            return return CheckResult.wrong(
-                "Your program should print exactly 4 lines")
-
-        return CheckResult.correct()
-
-if __name__ == '__main__':
-    TestUserProgram('user.program').run_tests()
 ```
