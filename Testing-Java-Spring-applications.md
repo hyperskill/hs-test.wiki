@@ -2,8 +2,6 @@
 
 In our Java testing library there is a possibility to test web backend applications based on Spring library. Testing web backend applications written in Python (for example, using Django) is not yet fully supported.
 
-**Note**: At the moment, for checking Spring applications on web interface, Hyperskill runs `hs-test v7.1` but some features decsribed below may require newer version of `hs-test`, in this case it will be mentioned specifically. If you are developing tests for problems that meant to be run on Hyperskill web interface it is required to use `v7.1` instead of `release-SNAPSHOT` version of `hs-test` in the root `build.gradle`. This version will be updated here as soon as it will be updated on Hyperskill.
-
 ## Spring tests
 
 If you want to develop code problems that are meant to be tested via Hyperskill's web interface then you should treat every stage as a separate individual code problem.
