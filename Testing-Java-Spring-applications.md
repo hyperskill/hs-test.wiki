@@ -99,7 +99,7 @@ super(SpringDemoApplication.class, 8889, "../demodb.mv.db");
 ```
 
 Provided the following lines in the properties:
-```
+```properties
 spring.datasource.url=jdbc:h2:file:../demodb
 spring.datasource.driverClassName=org.h2.Driver
 spring.datasource.username=sa
