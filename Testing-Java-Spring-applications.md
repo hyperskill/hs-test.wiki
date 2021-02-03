@@ -224,7 +224,7 @@ CheckResult testPost(int requiredUsers) {
 }
 ```
 
-You can define a series of requests as your test. This way, every request would be treated as an individual test. Mark with `@DynamicTestingMethod` annotation a public `List` or public array of `DynamicTesting` objects. See the real example below form the `WebQuizEngine` project:
+You can define a series of requests as your test. This way, every request would be treated as an individual test. Mark with `@DynamicTest` annotation a public `List` or public array of `DynamicTesting` objects. See the real example below form the `WebQuizEngine` project:
 
 ```java
 @DynamicTest
