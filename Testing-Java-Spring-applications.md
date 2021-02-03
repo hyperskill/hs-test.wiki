@@ -66,7 +66,7 @@ After all, to publish problems on Stepik do a right-click on the icon with 4 emp
 
 <img src="https://sun2-3.userapi.com/VbkJH2uY_gRuyIN0o1mbjhyy3ggUTbbyrlLL5A/j-PeqNw1eNQ.jpg" width="700">
 
-### Example
+## Example
 
 Let's test some class named `SpringDemoApplication`.
 
@@ -227,7 +227,7 @@ CheckResult testPost(int requiredUsers) {
 You can define a series of requests as your test. This way, every request would be treated as an individual test. Mark with `@DynamicTestingMethod` annotation a public `List` or public array of `DynamicTesting` objects. See the real example below form the `WebQuizEngine` project:
 
 ```java
-@DynamicTestingMethod
+@DynamicTest
 DynamicTesting[] dt = new DynamicTesting[] {
     () -> testAllQuizzes(0),
 
