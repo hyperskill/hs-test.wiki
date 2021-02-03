@@ -10,7 +10,7 @@ The most convenient way to write Spring tests is to use dynamic tests. However, 
 
 ### Setup Spring Boot template
 
-We'll start from the end of the [regular Java project setup](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-Java,-Kotlin,-Scala).
+We'll start from the end of the [regular Java project setup](https://github.com/hyperskill/hs-test/wiki/Initial-setup).
 
 Your setup so far should look like this:
 
