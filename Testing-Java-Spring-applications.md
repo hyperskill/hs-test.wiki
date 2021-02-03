@@ -1,10 +1,10 @@
-### In brief
+## In brief
 
 In our Java testing library there is a possibility to test web backend applications based on Spring library. Testing web backend applications written in Python (for example, using Django) is not yet fully supported.
 
 **Note**: At the moment, for checking Spring applications on web interface, Hyperskill runs `hs-test v7.1` but some features decsribed below may require newer version of `hs-test`, in this case it will be mentioned specifically. If you are developing tests for problems that meant to be run on Hyperskill web interface it is required to use `v7.1` instead of `release-SNAPSHOT` version of `hs-test` in the root `build.gradle`. This version will be updated here as soon as it will be updated on Hyperskill.
 
-### Spring tests
+## Spring tests
 
 If you want to develop code problems that are meant to be tested via Hyperskill's web interface then you should treat every stage as a separate individual code problem.
 
@@ -21,7 +21,7 @@ Your setup so far should look like this:
 Every Spring application should contain its own dependencies in a separate `build.gradle` file at the root of every stage. 
 
 Here its possible content (**Note**: currently, this is all the dependencies installed for web testing Spring applications on Hyperskill. You may use all of them or part of them, but no more if you are writing tests to be graded in web interface. Contact Hyperksill so we can add other useful dependencies)
-```
+```groovy
 plugins {
     id 'java'
     id 'org.springframework.boot' version '2.3.1.RELEASE'
@@ -83,13 +83,18 @@ public class DemoTest extends SpringTest {
 }
 ```
 
-You can omit the port, this way the library will scan the properties file for the port number (since `v7.2`, in `v7.1` the default port will be set, and it will be `8889`).
-```
+You can omit the port, this way the library will scan the properties file for the port number.
+```java
 super(SpringDemoApplication.class);
 ```
 
-If you want to use a database, you can pass the name of the database as the third parameter.
+If you want to use a database, you can pass the name of the database as the second parameter.
+```java
+super(SpringDemoApplication.class, "../demodb.mv.db");
 ```
+
+You can pass all 3 parameters:
+```java
 super(SpringDemoApplication.class, 8889, "../demodb.mv.db");
 ```
 
@@ -109,7 +114,7 @@ spring.h2.console.settings.web-allow-others=false
 ```
 
 And in the `build.gradle`
-```
+```groovy
 dependencies {
     // ...
     runtimeOnly 'com.h2database:h2'
@@ -221,7 +226,7 @@ CheckResult testPost(int requiredUsers) {
 
 You can define a series of requests as your test. This way, every request would be treated as an individual test. Mark with `@DynamicTestingMethod` annotation a public `List` or public array of `DynamicTesting` objects. See the real example below form the `WebQuizEngine` project:
 
-```
+```java
 @DynamicTestingMethod
 DynamicTesting[] dt = new DynamicTesting[] {
     () -> testAllQuizzes(0),
@@ -266,7 +271,7 @@ DynamicTesting[] dt = new DynamicTesting[] {
 ```
 
 You can see the `this::reloadServer` line, it's used to check if the user used the database to store data and not in-memory objects (in case it is mentioned in the description that the database should be used, otherwise no need to reload the server). Typical `relaodServer` method is presented below (it didn't implemented in `SpringTest` class):
-```
+```java
 private CheckResult reloadServer() {
     try {
         reloadSpring();
