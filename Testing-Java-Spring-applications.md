@@ -1,6 +1,6 @@
 ## In brief
 
-In our Java testing library there is a possibility to test web backend applications based on Spring library. Testing web backend applications written in Python (for example, using Django) is not yet fully supported.
+In our Java testing library there is a possibility to test web backend applications based on Spring library.
 
 ## Spring tests
 
