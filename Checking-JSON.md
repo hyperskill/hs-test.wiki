@@ -6,7 +6,7 @@ The testing library provides a powerful tool to test JSON objects based on stati
 
 All the static methods you need are located in `org.hyperskill.hstest.testing.expect.json.JsonChecker` class. It is recommended to statically import all you need from there. If you want to use regular expression patterns to check string values, you may want to statically import method `compile` as well.
 
-```
+```java
 import static java.util.regex.Pattern.compile;
 import static org.hyperskill.hstest.testing.expect.json.JsonChecker.*;
 ```
@@ -67,7 +67,7 @@ Available methods to configure object template:
 `StringChecker` is a functional interface that takes a `String` key and returns a boolean. If it returns true, the match is considered successful. For example, checker `key -> key.length() < 10` would match a key that has a length fewer than 10 characters.
 
 To test the following JSON object:
-```
+```json
 {
     "date": "2019-10-11",
     "time": "20:11",
@@ -78,7 +78,7 @@ To test the following JSON object:
 ```
 
 You can use the following template:
-```
+```java
 isObject()
     .value("date", compile("\\d{4}-\\d{2}-\\d{2}"))
     .value("time", compile("\\d{2}:\\d{2}"))
@@ -115,7 +115,7 @@ Available methods to configure array template:
 8. `.anyOtherItems()` in case you allow any other values in a JSON object besides those that you have already configured. After calling this method you can't configure other values so this method should be last to call.
 
 To test the following JSON array:
-```
+```json
 [
     {
         "num": 12,
@@ -132,7 +132,7 @@ To test the following JSON array:
 ```
 
 You can use the following template:
-```
+```java
 isArray()
     .item(isObject()
         .value("num", isInteger(i -> i == 12 || i == 13))
@@ -194,7 +194,7 @@ Available methods to create boolean template:
 ### Complex example
 
 For a given JSON:
-```
+```json
 {
     "name": "123",
     "car": {
@@ -244,7 +244,7 @@ For a given JSON:
 ```
 
 You can check it with the following template:
-```
+```java
 isObject()
     .value("name", isString())
     .value("car", isObject()
