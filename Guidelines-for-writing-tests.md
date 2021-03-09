@@ -8,7 +8,7 @@ The following are guidelines for writing quality tests for Hyperksill projects. 
 
 4. In addition to lower case, get rid of whitespace at the beginning and end of the string before comparing using the `.strip()` method. Excessive whitespace or `\n` characters will give users a lot of trouble when debugging.
 
-5. Try to make sure that extra empty lines in any place do not affect the test result. Users like to add or remove empty lines to/from the output, they think it looks prettier that way. Extra or missing empty lines make the logic of the program remain unchanged. If empty lines are really necessary (for example, for convenient output parsing in tests), it is worth emphasizing to the user that his program should separate blocks of output with an empty line.
+5. Try to make sure that extra empty lines in any place do not affect the test result. Users like to add or remove empty lines to/from the output, they think it looks prettier that way. Extra or missing empty lines make the logic of the program remain unchanged. If empty lines are really necessary (for example, for convenient output parsing in tests), it is worth emphasizing to the user that their program should separate blocks of output with an empty line.
 
 6. It is preferable to use the occurrence checker instead of the line equality checker. Try to check for occurrence of only the most important words in the output, not the whole sentence. Use `.contains()` instead of `.equals()` (Java) and `in` instead of `==` (Python).
 
