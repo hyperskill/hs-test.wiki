@@ -43,7 +43,7 @@ dependencies {
 
 Also, you should create a `resources/application.properties` file and set up a port `8889` and open external shutdown possibility via actuator, so tests can shut down Spring application externally. Use the following lines (you can add other lines, but these ones should be here):
 ```
-server.port=8889
+server.port=28852
 management.endpoints.web.exposure.include=*
 management.endpoint.shutdown.enabled=true
 ```
