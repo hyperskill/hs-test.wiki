@@ -41,7 +41,7 @@ dependencies {
 }
 ```
 
-Also, you should create a `resources/application.properties` file and set up a port `8889` and open external shutdown possibility via actuator, so tests can shut down Spring application externally. Use the following lines (you can add other lines, but these ones should be here):
+Also, you should create a `resources/application.properties` file and set up a port `28852` and open external shutdown possibility via actuator, so tests can shut down Spring application externally. Use the following lines (you can add other lines, but these ones should be here):
 ```
 server.port=28852
 management.endpoints.web.exposure.include=*
@@ -76,7 +76,7 @@ import springdemo.SpringDemoApplication;
 
 public class DemoTest extends SpringTest {
     public DemoTest() {
-        super(SpringDemoApplication.class, 8889);
+        super(SpringDemoApplication.class, 28852);
     }
 }
 ```
@@ -93,7 +93,7 @@ super(SpringDemoApplication.class, "../demodb.mv.db");
 
 You can pass all 3 parameters:
 ```java
-super(SpringDemoApplication.class, 8889, "../demodb.mv.db");
+super(SpringDemoApplication.class, 28852, "../demodb.mv.db");
 ```
 
 Provided the following lines in the properties:
