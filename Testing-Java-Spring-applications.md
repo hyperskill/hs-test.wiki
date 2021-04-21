@@ -274,7 +274,7 @@ private CheckResult reloadServer() {
     try {
         reloadSpring();
     } catch (Exception ex) {
-        throw new FatalError(ex.getMessage());
+        throw new UnexpectedError(ex.getMessage());
     }
     return CheckResult.correct();
 }
