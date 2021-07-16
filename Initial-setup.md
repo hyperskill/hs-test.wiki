@@ -200,6 +200,7 @@ subprojects {
 
     test {
         systemProperty "file.encoding", "utf-8"
+        outputs.upToDateWhen { false }
     }
 
     compileJava.options.encoding = 'utf-8'
@@ -209,7 +210,7 @@ subprojects {
 }
 
 wrapper {
-    gradleVersion = '6.6.1'
+    gradleVersion = '7.1.1'
 }
 ```
 
@@ -220,14 +221,14 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.4.10"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.5.21"
     }
 }
 
 subprojects {
     apply plugin: 'application'
     apply plugin: 'java'
-    apply plugin: "kotlin"
+    apply plugin: 'kotlin'
 
     sourceCompatibility = 1.8
 
@@ -237,8 +238,6 @@ subprojects {
     }
 
     dependencies {
-        compile "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
-        implementation "org.jetbrains.kotlin:kotlin-reflect:1.4.10"
         testImplementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'
     }
 
@@ -253,6 +252,7 @@ subprojects {
 
     test {
         systemProperty "file.encoding", "utf-8"
+        outputs.upToDateWhen { false }
     }
 
     compileJava.options.encoding = 'utf-8'
@@ -262,7 +262,7 @@ subprojects {
 }
 
 wrapper {
-    gradleVersion = '6.6.1'
+    gradleVersion = '7.1.1'
 }
 ```
 
@@ -302,6 +302,7 @@ subprojects {
 
     test {
         systemProperty "file.encoding", "utf-8"
+        outputs.upToDateWhen { false }
     }
 
     compileJava.options.encoding = 'utf-8'
@@ -316,7 +317,7 @@ subprojects {
 }
 
 wrapper {
-    gradleVersion = '6.6.1'
+    gradleVersion = '7.1.1'
 }
 ```
 
