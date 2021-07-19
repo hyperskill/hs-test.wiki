@@ -254,3 +254,7 @@ To create tests for the second stage, click on `Framework Lesson` named `Tic-Tac
 <img src="https://sun9-50.userapi.com/NGZXHu0SCKLiF7CvHD4-VUmPJOoKNJwc3x5Pew/tmK0c_wpAF0.jpg" width="700">
 
 You created an initial setup and ready to write tests!
+
+After you finished creating your project, you need to upload it to Stepik. To do this, please click on a project name (the one with 4 squares, not to the one with a book), and click `Course Creator` -> `Upload Hyperskill Lesson to Stepik`.
+
+<img src="https://sun9-55.userapi.com/impg/URK_yAGuZJmbCjLPZqgwwuxG40RHd9IDxFrg-w/NnhCQ1eXUCo.jpg?size=2228x973&quality=96&sign=edc7506ce4310b9b1762a2f4d91d0dd7&type=album" width="700">
