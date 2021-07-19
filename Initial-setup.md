@@ -350,4 +350,4 @@ def isTaskDir(File dir) {
 }
 ```
 
-Notice dependency `testImplementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'` - it's this `hs-test` library. Dependency points to the latest commit of the `release` branch so the EduTools will download relevant version of the library every time. If you want to use the latest features (or you're just trying to fix a bug) use `master` branch. But keep in mind, that every project on Hyperskill uses `release` branch.
+Notice dependency `testImplementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'` - it's this `hs-test` library. This dependency points to the latest commit of the `release` branch so the EduTools plugin will download relevant version of the library every time a user starts a project. The part `configurations.all { resolutionStrategy.cacheChangingModulesFor 0, 'seconds' }` will ensure that Gradle will update the library on the user side after every commit immediately. If you want to use the latest features (or you're just trying to fix a bug) use `master` branch. But keep in mind, that every project on Hyperskill uses `release` branch.
