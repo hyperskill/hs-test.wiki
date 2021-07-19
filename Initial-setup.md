@@ -48,6 +48,10 @@ To create tests for the second stage, click on `Framework Lesson` named `Tic-Tac
 
 You created an initial setup and ready to write tests!
 
+After you finished creating your project, you need to upload it to Stepik. To do this, please click on a project name (the one with 4 squares, not to the one with a book), and click `Course Creator` -> `Upload Hyperskill Lesson to Stepik`.
+
+<img src="https://sun9-58.userapi.com/impg/eMmSpFMHZM5q6xHTcSMbfBDA0_XG-yljvceQ_Q/AJLdDy3iYhg.jpg?size=2180x1278&quality=96&sign=3b171f9b50f8e7b65d33e844cabd35cc&type=album" width="700">
+
 # File templates
 
 To build a project, we use `gralde`. You need to use Gradle version 5 or newer (for Java 13, 14, 15 you should use Gradle 6.3+) and at least Java 8. A typical project with several stages with Java/Kotlin/Scala tests looks like this:
