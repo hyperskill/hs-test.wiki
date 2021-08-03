@@ -177,7 +177,7 @@ class TicTacToeTest : StageTest<Any>() {
 
 Scala tests are not supported, you should write tests in Java to test Scala program.
 
-Below are the `build.gradle` and `settings.gradle` files that you should use.
+Below are the `build.gradle` and `settings.gradle` files that you should use (in case you're using EduTools to create a project, you don't need to create `settings.gradle` file since it is generated automatically).
 
 `build.gradle` for Java projects:
 ```groovy
