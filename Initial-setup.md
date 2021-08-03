@@ -46,6 +46,15 @@ To create tests for the second stage, click on `Framework Lesson` named `Tic-Tac
 
 <img src="https://sun9-36.userapi.com/yQvcSJRPFwOjytXfrvVLq6-vqdBRDdihQBphzg/9j-8WYC7emM.jpg" width="400">
 
+If you see `(excluded)` near your files, please right-click on this file and click `Course Creator` -> `Include into Task` to include this file into the project.
+
+<img src="https://sun9-88.userapi.com/impg/QrXBIteRUh_PKBpvLS-gN8tsj2RIcG5rQaV_Yg/fnC2Y_soq_U.jpg?size=2202x513&quality=96&sign=6defd703b201b573a605707eafa82434&type=album" width="600">
+
+Also, if you don't want some files to be seen by a user, you can hide them. It is especially useful when you're including tests into the project, and they are added as visible files by default, so you should hide them as well. In EduTools, hidden files are displayed in gray, and visible files are displayed in black.
+
+<img src="https://sun9-74.userapi.com/impg/hvHaf-ey8Sx3VF9waOACpOSdKFf_x12p1TjZqQ/8P_yXM2qjq0.jpg?size=2182x650&quality=96&sign=a873426999daa6facf137d20538b755c&type=album" width="600">
+
+
 You created an initial setup and ready to write tests!
 
 After you finished creating your project, you need to upload it to Stepik. To do this, please click on a project name (the one with 4 squares, not to the one with a book), and click `Course Creator` -> `Upload Hyperskill Lesson to Stepik`.
