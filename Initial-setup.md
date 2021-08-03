@@ -38,7 +38,7 @@ Then, you should create a new `Task` inside this `Framework Lesson` and give it 
 
 <img src="https://sun9-59.userapi.com/3UOTMsj40WQO2CZWG6aCEQbLaY2d_j2pKdqCjA/Gjzc8g4kfLs.jpg" width="700">
 
-Then remove `src/Task.java` and `test/Tests.java`, create package `src/tictactoe`, create file `src/tictactoe/Main.java`, create file `test/TicTacToeTest.java` replace the contents of these files with what ig given below (in `File templates` section). Notice, that you need to name folder and file appropriately your project theme, don't stick to Tic-Tac-Toe. This is just an example. You should end up with this configuration:
+Then remove `src/Task.java` and `test/Tests.java`, create package `src/tictactoe`, create file `src/tictactoe/Main.java`, create file `test/TicTacToeTest.java` replace the contents of these files with what is given below (in `File templates` section). Notice, that you need to name folder and file appropriately your project theme, don't stick to Tic-Tac-Toe. This is just an example. You should end up with this configuration:
 
 <img src="https://sun9-52.userapi.com/Agz7fzK4_cUJm1Pb7_hNxYysxSlkXRO1SeHTew/AzcFUP5IeBM.jpg" width="400">
 
