@@ -24,7 +24,7 @@ This is how your project should look like for now. Please, don't touch `.yaml` f
 
 <img src="https://sun9-56.userapi.com/UCNiyB-Kp65mqsKEAkAdTIeYlQ161ii5eFIT6Q/ZIPDiZuNPgQ.jpg" width="700">
 
-Next, you need to delete `lesson1`. You should end up with a single file `build.gradle`. Replace the contents of this file with what was given above.
+Next, you need to delete `lesson1`. You should end up with a single file `build.gradle`. Replace the contents of this file with what was given below (in `File templates` section).
 
 Then, you should create a so-called `Framework Lesson` and give it a name like a project name. For this, you need to create a new `Lesson` and choose `Framework lesson` in the dialog.
 
@@ -38,7 +38,7 @@ Then, you should create a new `Task` inside this `Framework Lesson` and give it 
 
 <img src="https://sun9-59.userapi.com/3UOTMsj40WQO2CZWG6aCEQbLaY2d_j2pKdqCjA/Gjzc8g4kfLs.jpg" width="700">
 
-Then remove `src/Task.java` and `test/Tests.java`, create package `src/tictactoe`, create file `src/tictactoe/Main.java`, create file `test/TicTacToeTest.java` replace the contents of these files with what was provided above. Notice, that you need to name folder and file appropriately your project theme, don't stick to Tic-Tac-Toe. This is just an example. You should end up with this configuration:
+Then remove `src/Task.java` and `test/Tests.java`, create package `src/tictactoe`, create file `src/tictactoe/Main.java`, create file `test/TicTacToeTest.java` replace the contents of these files with what was provided below (in `File templates` section). Notice, that you need to name folder and file appropriately your project theme, don't stick to Tic-Tac-Toe. This is just an example. You should end up with this configuration:
 
 <img src="https://sun9-52.userapi.com/Agz7fzK4_cUJm1Pb7_hNxYysxSlkXRO1SeHTew/AzcFUP5IeBM.jpg" width="400">
 
