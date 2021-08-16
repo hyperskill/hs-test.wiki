@@ -137,6 +137,7 @@ Syntax and compilation errors occur when a student has written a program that ca
 Here is an example of compilation error feedback in Java:
 ```
 Compilation error
+
 src/sum/Main.java:10: error: cannot find symbol
         System.
               ^
