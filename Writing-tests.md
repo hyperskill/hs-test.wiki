@@ -24,7 +24,7 @@
 
 You can see the abstract testing algorithm in the code block below.
 
-```
+```java
 methods = getDynamicMethods()
 for (method : methods) {
     result = invoke(method)
