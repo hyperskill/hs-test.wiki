@@ -10,6 +10,7 @@
         3. [Time limit](#Time-limit)
         4. [Data parameterization](#Data-parameterization)
         5. [Repeating](#Repeating)
+        6. [Files](#Files)
     5. [TestedProgram](#TestedProgram)
         1. [Initializing](#Initializing)
         2. [Starting tested program](#Starting-tested-program)
@@ -23,7 +24,7 @@
 
 You can see the abstract testing algorithm in the code block below.
 
-```
+```java
 methods = getDynamicMethods()
 for (method : methods) {
     result = invoke(method)
@@ -282,6 +283,41 @@ Object[][] array =  {
 
 @DynamicTest(repeat = 5, data = "array")
 CheckResult test(int x, String message) {
+    ...
+}
+```
+
+### Files
+
+You can also create external files for testing. Before starting the test case, these files are created on the file system so that the student's program can read them. After the test finishes, these will be deleted from the file system.
+
+The value is expected to be a name of a variable/method that contains/returns a `Map<String, String>` which contains filenames as keys and contants of the files as values. This variable/method should reside in the same class as the test itself.
+
+An example of how to set up external files for test cases can be seen below:
+
+```java
+Map<String, String> filesMap = Map.of(
+    "file1.txt", "content of file1.txt",
+    "file2.txt", "content of file2.txt"
+);
+
+@DynamicTest(files = "filesMap")
+CheckResult test() {
+    ...
+}
+```
+
+You can also use a method:
+```java
+public Map<String, String> getFiles() {
+    return Map.of(
+        "file1.txt", "content of file1.txt",
+        "file2.txt", "content of file2.txt"
+    );
+}
+
+@DynamicTest(files = "getFiles")
+CheckResult test() {
     ...
 }
 ```
