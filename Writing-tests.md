@@ -24,7 +24,7 @@
 
 You can see the abstract testing algorithm in the code block below.
 
-```java
+```
 methods = getDynamicMethods()
 for (method : methods) {
     result = invoke(method)
@@ -291,7 +291,7 @@ CheckResult test(int x, String message) {
 
 You can also create external files for testing. Before starting the test case, these files are created on the file system so that the student's program can read them. After the test finishes, these will be deleted from the file system.
 
-The value is expected to be a name of a variable/method that contains/returns a `Map<String, String>` which contains filenames as keys and contants of the files as values. This variable/method should reside in the same class as the test itself.
+The value is expected to be a name of a variable/method that contains/returns a `Map<String, String>` which contains filenames as keys and contents of these files as values. This variable/method should reside in the same class as the test itself.
 
 An example of how to set up external files for test cases can be seen below:
 
