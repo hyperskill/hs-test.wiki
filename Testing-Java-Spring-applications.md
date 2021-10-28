@@ -26,8 +26,6 @@ plugins {
     id 'io.spring.dependency-management' version '1.0.9.RELEASE'
 }
 
-sourceCompatibility = 11
-
 repositories {
     mavenCentral()
 }
