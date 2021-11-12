@@ -1,3 +1,14 @@
+# Table of contents
+1. [First time](#first-time)
+2. [Every time](#every-time)
+3. [File templates](#file-templates)
+    1. [Project structure](#project-structure)
+    2. [Initial template](#initial-template)
+    3. [Tests template](#tests-template)
+    4. [build.gradle file](#buildgradle-file)
+    5. [settings.gradle file](#settingsgradle-file)
+
+
 # First time
 
 You are not limited to using the EduTools plugin when creating tests for a project (you can just create a regular IntelliJ IDEA project), but with the EduTools plugin, it may be more convenient.
@@ -53,7 +64,6 @@ If you see `(excluded)` near your files, please right-click on this file and cli
 Also, if you don't want some files to be seen by a user, you can hide them. It is especially useful when you're including tests into the project, and they are added as visible files by default, so you should hide them as well. In EduTools, hidden files are displayed in gray, and visible files are displayed in black.
 
 <img src="https://sun9-74.userapi.com/impg/hvHaf-ey8Sx3VF9waOACpOSdKFf_x12p1TjZqQ/8P_yXM2qjq0.jpg?size=2182x650&quality=96&sign=a873426999daa6facf137d20538b755c&type=album" width="600">
-
 
 You created an initial setup and ready to write tests!
 
