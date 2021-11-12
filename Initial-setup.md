@@ -63,7 +63,9 @@ After you finished creating your project, you need to upload it to Stepik. To do
 
 # File templates
 
-To build a project, we use `gralde`. You need to use Gradle version 5 or newer (for Java 13, 14, 15 you should use Gradle 6.3+) and at least Java 8. A typical project with several stages with Java/Kotlin/Scala tests looks like this:
+## Project structure
+
+To build a project, we use `gralde`. You need to use Gradle version 7.3 or newer and Java 17. A typical project with several stages with Java/Kotlin/Scala tests looks like this:
 
 ```
 Idea_project_folder
@@ -110,9 +112,13 @@ Idea_project
     |   |       TicTacToeTest.java
 ```
 
-The file `Main.*` can contain some initial code for the student. They'll see it the first time they open the project. Usually, this file looks like this for a student when opening a project for the first time:
+## Initial template
 
-Main.java:
+The file `Main.*` can contain some initial code for the student. They'll see it the first time they open the project. You can actually change the name of the class whenever you like, it can have any name, not just `Main`. Usually, this file looks like this for a student when opening a project for the first time:
+
+<details>
+<summary><code>Main.java</code></summary>
+
 ```java
 package tictactoe;
 
@@ -123,7 +129,11 @@ public class Main {
 }
 ```
 
-Main.kt
+</details>
+
+<details>
+<summary><code>Main.kt</code></summary>
+
 ```kotlin
 package tictactoe
 
@@ -132,7 +142,12 @@ fun main() {
 }
 ```
 
-Main.scala
+</details>
+
+
+<details>
+<summary><code>Main.scala</code></summary>
+
 ```scala
 package tictactoe
 
@@ -141,9 +156,16 @@ object Main extends App {
 }
 ```
 
+</details>
+
 You **shall implement** the project stage in this file. Since you will have to check whether your tests work or not.
 
-Below is an initial example of the `TicTacToeTest.java` file. Noice, that you don't need the user's class at all - the library will find the main method across all user's classes automatically.
+## Tests template
+
+Below is an initial example of the `TicTacToeTest.java/kt` file. Noice, that you don't need the user's class at all - the library will find the main method across all user's classes automatically.
+
+<details>
+<summary><code>Java</code> tests template</summary>
 
 ```java
 import org.hyperskill.hstest.dynamic.DynamicTest;
@@ -158,9 +180,10 @@ public class TicTacToeTest extends StageTest {
 }
 ```
 
-Java, Kotlin, Scala projects can be tested using tests written in Java.
+</details>
 
-If you want to write tests in Kotlin, you can use the following template:
+<details>
+<summary><code>Kotlin</code> tests template</summary>
 
 ```kotlin
 import org.hyperskill.hstest.dynamic.DynamicTest
@@ -175,23 +198,41 @@ class TicTacToeTest : StageTest<Any>() {
 }
 ```
 
-Scala tests are not supported, you should write tests in Java to test Scala program.
+</details>
 
-Below are the `build.gradle` and `settings.gradle` files that you should use (in case you're using EduTools to create a project, you don't need to create `settings.gradle` file since it is generated automatically).
+Java, Kotlin, Scala projects can be tested using tests written in Java and Kotlin. Scala tests are not supported, you should write tests in Java or Kotlin to test Scala program.
 
-`build.gradle` for Java projects:
+## build.gradle file
+
+Below are the `build.gradle` and `settings.gradle` files that you should use.
+
+<details>
+<summary><code>build.gradle</code> for Java projects</summary>
+
 ```groovy
-buildscript {
-    repositories {
-        mavenCentral()
-    }
-}
+apply plugin: 'hyperskill'
 
 subprojects {
     apply plugin: 'application'
     apply plugin: 'java'
 
-    sourceCompatibility = 11
+    def userJava = Integer.parseInt(JavaVersion.current().getMajorVersion())
+    def hsJava = Integer.parseInt(hs.java.version)
+    def testJava = Math.max(userJava, hsJava)
+
+    java.toolchain.languageVersion = JavaLanguageVersion.of(testJava)
+
+    compileJava {
+        javaCompiler = javaToolchains.compilerFor {
+            languageVersion = JavaLanguageVersion.of(userJava)
+        }
+    }
+
+    compileTestJava {
+        javaCompiler = javaToolchains.compilerFor {
+            languageVersion = JavaLanguageVersion.of(testJava)
+        }
+    }
 
     repositories {
         mavenCentral()
@@ -223,11 +264,15 @@ subprojects {
 }
 
 wrapper {
-    gradleVersion = '7.1.1'
+    gradleVersion = hs.gradle.version
 }
 ```
 
-`build.gradle` for Kotlin projects
+</details>
+
+<details>
+<summary><code>build.gradle</code> for Kotlin projects</summary>
+
 ```groovy
 buildscript {
     repositories {
@@ -279,7 +324,11 @@ wrapper {
 }
 ```
 
-`build.gradle` for Scala projects
+</details>
+
+<details>
+<summary><code>build.gradle</code> for Scala projects</summary>
+
 ```groovy
 buildscript {
     repositories {
@@ -334,10 +383,37 @@ wrapper {
 }
 ```
 
-`settings.gradle`:
+</details>
+
+Notice dependency `testImplementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'` - it's this `hs-test` library. This dependency points to the latest commit of the `release` branch so the EduTools plugin will download relevant version of the library every time a user starts a project. The part `configurations.all { resolutionStrategy.cacheChangingModulesFor 0, 'seconds' }` will ensure that Gradle will update the library on the user side after every commit to the `release` immediately. If you want to use the latest features (or you're just trying to fix a bug) use `master` branch. But keep in mind, that every project on Hyperskill uses `release` branch.
+
+Notice the usage of `apply plugin: 'hyperskill'` and Java/Kotlin/Gradle version dependencies not hardcoded, but actually hidden behind variables `hs.java.version`, `java.gradle.version` e.t.c. They are defined in [hs-gradle-plugin repo](https://github.com/hyperskill/hs-gradle-plugin) and are updated there so that we don't have to update every project on Hyperskill separately in case we want to update Java/Kotlin/Gradle.
+
+## settings.gradle file
+
+Also, you should change default `settings.gradle` generated by EduTools plugin. You can't see it when you generate new EduTools project, but it is actually there. To find it, change your project view from `Course` to `Project Files` and you will see `settings.gradle` here in the project.
+
+<img src="https://sun9-52.userapi.com/impg/LIjRA0EXD4zRujtcW5LTH72iKNjExSY2qp9rqw/RQS6QYrcSYg.jpg?size=1018x967&quality=96&sign=22972e4fd15551e5a24dbbf907c71b36&type=album" width="400">
+
+Here's `settings.gradle` you should use in your project:
+
 ```groovy
+buildscript {
+    repositories {
+        maven { url 'https://jitpack.io' }
+    }
+
+    dependencies {
+        classpath "com.github.hyperskill:hs-gradle-plugin:release-SNAPSHOT"
+    }
+
+    configurations.all {
+        resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+    }
+}
+
 static String sanitizeName(String name) {
-    return name.replaceAll("[ /\\\\:<>\"?*|]", "_")
+    return name.replaceAll("[ /\\\\:<>\"?*|()]", "_").replaceAll("(^[.]+)|([.]+\$)", "")
 }
 
 rootProject.projectDir.eachDirRecurse {
@@ -355,8 +431,10 @@ rootProject.projectDir.eachDirRecurse {
 }
 
 def isTaskDir(File dir) {
-    return new File(dir, "src").exists()
+    return new File(dir, "src").exists() || new File(dir, "test").exists()
 }
+
+include 'util'
 ```
 
-Notice dependency `testImplementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'` - it's this `hs-test` library. This dependency points to the latest commit of the `release` branch so the EduTools plugin will download relevant version of the library every time a user starts a project. The part `configurations.all { resolutionStrategy.cacheChangingModulesFor 0, 'seconds' }` will ensure that Gradle will update the library on the user side after every commit immediately. If you want to use the latest features (or you're just trying to fix a bug) use `master` branch. But keep in mind, that every project on Hyperskill uses `release` branch.
+As you can see, in `buildscript` block script imports `hyperskill` plugin to be visible in `build.gradle`. As with the `hs-test` library, this dependency linked with [hs-gradle-plugin repo](https://github.com/hyperskill/hs-gradle-plugin) and ties with the `release` branch. So, whenever we want to update the dependencies in every project we just do 1 commit to this repository.
