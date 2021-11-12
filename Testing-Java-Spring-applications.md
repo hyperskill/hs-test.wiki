@@ -18,13 +18,27 @@ Your setup so far should look like this:
 
 Every Spring application should contain its own dependencies in a separate `build.gradle` file at the root of every stage. 
 
-Here its possible content (**Note**: currently, this is all the dependencies installed for web testing Spring applications on Hyperskill. You may use all of them or part of them, but no more if you are writing tests to be graded in web interface. Contact Hyperksill so we can add other useful dependencies)
+Here its possible content. Notice the usage of `apply plugin: 'hyperskill'` and Spring Boot dependencies not hardcoded, but actually hidden behind variables `hs.spring.bootVersion` and `hs.spring.dependencyManagementVersion`. They are defined in [hs-gradle-plugin repo](https://github.com/hyperskill/hs-gradle-plugin/blob/release/src/main/java/org/hyperskill/plugin/versions/Spring.java) and are updated there so that we don't have to update every Spring Boot project/problem on Hyperskill separately in case we want to update dependencies.
+
+It's strongly recommended to use the following template and just add to it adidtional dependencies. If you need other things in your `build.gradle`, please contact Hyperskill.
+
 ```groovy
-plugins {
-    id 'java'
-    id 'org.springframework.boot' version '2.3.1.RELEASE'
-    id 'io.spring.dependency-management' version '1.0.9.RELEASE'
+buildscript {
+    apply plugin: 'hyperskill'
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath "org.springframework.boot:spring-boot-gradle-plugin:$hs.spring.bootVersion"
+        classpath "io.spring.gradle:dependency-management-plugin:$hs.spring.dependencyManagementVersion"
+    }
 }
+
+apply plugin: 'java'
+apply plugin: "org.springframework.boot"
+apply plugin: "io.spring.dependency-management"
 
 repositories {
     mavenCentral()
@@ -36,6 +50,19 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.boot:spring-boot-starter-web'
+}
+```
+
+The following dependencies are installed for web testing Spring applications on Hyperskill. You may use all of them or part of them, but no more if you are writing tests to be graded in web interface. Contact Hyperksill so we can add other useful dependencies:
+
+```groovy
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-freemarker'
 }
 ```
 
@@ -68,7 +95,7 @@ Let's test some class named `SpringDemoApplication`.
 
 First of all, you need to extend `SpringTest` class and pass this class to the constructor along with the port number on which you are going to run and test this Spring application.
 
-```java
+```kotlin
 import org.hyperskill.hstest.stage.SpringTest;
 import springdemo.SpringDemoApplication;
 
@@ -121,7 +148,7 @@ dependencies {
 
 Now, let's imagine that on URL `/api/user/` the Spring application should return a list of all users in the JSON format (in this case, there should be 2 users in the output). The test will look like this:
 
-```java
+```kotlin
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import org.hyperskill.hstest.dynamic.input.DynamicTestingMethod;
@@ -176,20 +203,21 @@ Notice the method `get` - you can use it to send a GET request to the tested app
 
 You can see an example with the `post` method below (for example, an application should create a new user using `POST /api/user/` and return a total number of users):
 
-```java
-private String newUser = "{\n" +
-    "    \"id\": 8,\n" +
-    "    \"name\": \"NEW-USER\",\n" +
-    "    \"email\": \"superuser@hyperskill.org\",\n" +
-    "    \"skills\": [\n" +
-    "        {\n" +
-    "            \"name\": \"JAVA\"\n" +
-    "        },\n" +
-    "        {\n" +
-    "            \"name\": \"KOTLIN\"\n" +
-    "        }\n" +
-    "    ]\n" +
-    "}";
+```kotlin
+private String newUser = """
+    {
+        "id": 8,
+        "name": "NEW-USER",
+        "email": "superuser@hyperskill.org",
+        "skills": [
+            {
+                "name": "JAVA"
+            },
+            {
+                "name": "KOTLIN"
+            }
+        ]
+    }""";
 
 ...
 
@@ -219,6 +247,8 @@ CheckResult testPost(int requiredUsers) {
     return CheckResult.correct();
 }
 ```
+
+Notice, that you can use Java 16's Text Blocks because we use Java 17 in tests. It's really useful to store JSON using Text Blocks.
 
 You can define a series of requests as your test. This way, every request would be treated as an individual test. Mark with `@DynamicTest` annotation a public `List` or public array of `DynamicTesting` objects. See the real example below form the `WebQuizEngine` project:
 
@@ -267,7 +297,7 @@ DynamicTesting[] dt = new DynamicTesting[] {
 ```
 
 You can see the `this::reloadServer` line, it's used to check if the user used the database to store data and not in-memory objects (in case it is mentioned in the description that the database should be used, otherwise no need to reload the server). Typical `relaodServer` method is presented below (it didn't implemented in `SpringTest` class):
-```java
+```kotlin
 private CheckResult reloadServer() {
     try {
         reloadSpring();
