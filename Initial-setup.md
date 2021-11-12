@@ -466,4 +466,4 @@ def isTaskDir(File dir) {
 include 'util'
 ```
 
-As you can see, in `buildscript` block script imports `hyperskill` plugin to be visible in `build.gradle`. As with the `hs-test` library, this dependency linked with [hs-gradle-plugin repo](https://github.com/hyperskill/hs-gradle-plugin) and ties with the `release` branch. So, whenever we want to update the dependencies in every project we just do 1 commit to this repository.
+As you can see, in `buildscript` block script imports `hyperskill` plugin to be visible in `build.gradle`. As with the `hs-test` library, this dependency linked with [hs-gradle-plugin repo](https://github.com/hyperskill/hs-gradle-plugin) and tied to the `release` branch. So, whenever we want to update the dependencies in every project we just do 1 commit to this repository.
