@@ -110,7 +110,7 @@ As you can see, the project is divided into stages. Each stage is a separate Gra
 So, the initial setup for writing tests for a Java/Kotlin/Scala project is as follows (let's say you're writing tests for the Tic-Tac-Toe project):
 
 ```
-Idea_project
+Idea_project_folder
     build.gradle
     settings.gradle
     Tic-Tac-Toe
