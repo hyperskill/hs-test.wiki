@@ -273,6 +273,19 @@ subprojects {
     }
 }
 
+project(':util') {
+    dependencies {
+        implementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'
+    }
+}
+
+configure(subprojects.findAll {it.name != 'util'}) {
+    dependencies {
+        testImplementation project(':util').sourceSets.main.output
+        testImplementation project(':util').sourceSets.test.output
+    }
+}
+
 wrapper {
     gradleVersion = hs.gradle.version
 }
@@ -348,6 +361,19 @@ subprojects {
     }
 }
 
+project(':util') {
+    dependencies {
+        implementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'
+    }
+}
+
+configure(subprojects.findAll {it.name != 'util'}) {
+    dependencies {
+        testImplementation project(':util').sourceSets.main.output
+        testImplementation project(':util').sourceSets.test.output
+    }
+}
+
 wrapper {
     gradleVersion = hs.gradle.version
 }
@@ -404,6 +430,19 @@ subprojects {
     tasks.withType(ScalaCompile) {
         sourceCompatibility = 1.8
         targetCompatibility = 1.8
+    }
+}
+
+project(':util') {
+    dependencies {
+        implementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'
+    }
+}
+
+configure(subprojects.findAll {it.name != 'util'}) {
+    dependencies {
+        testImplementation project(':util').sourceSets.main.output
+        testImplementation project(':util').sourceSets.test.output
     }
 }
 
