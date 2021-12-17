@@ -21,6 +21,7 @@ This document is divided into the following sections:
 0. **[Generating and checking](https://github.com/hyperskill/hs-test/wiki/Generating-and-checking)**
 0. **[Presentation error](https://github.com/hyperskill/hs-test/wiki/Presentation-error)**
 0. **[Checking JSON](https://github.com/hyperskill/hs-test/wiki/Checking-JSON)**
+0. **[Creating problems based on hs-test](https://github.com/hyperskill/hs-test/wiki/Creating-problems-based-on-hs-test)**
 0. **[Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)**
 0. **[Testing Java Spring applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Spring-applications)**
 0. **[Initial setup for JavaScript](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-JavaScript)**
