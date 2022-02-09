@@ -38,10 +38,7 @@ You should end up with the following file project structure:
 
 ### Enable code completion
 
-First time, you will see `No Python interpreter configured for this module` error. For Python code completion to work, expand the following steps:
-
-<details>
-<summary>Instruction</summary>
+First time, you will see `No Python interpreter configured for this module` error. For Python code completion to work, do the following steps:
 
 You need to click on `stage1 -> Add Framework Support...`
 
@@ -55,8 +52,6 @@ You can choose already existing Python interpreter. However, if you want to use 
 
 
 <img src="https://sun9-38.userapi.com/impg/fUvOOTpi6FtWdNwDvDu3RLVrFuCesViGqk5nDw/VaHcTs8GG2g.jpg?size=2147x1742&quality=96&sign=bc2a67f57cc1d1052ccf54e3e9a3a083&type=album" width="700">
-
-</details>
 
 
 ### File templates
