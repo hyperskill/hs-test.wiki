@@ -2,6 +2,7 @@
 1. [JVM languages](#jvm-languages)
     1. [Java, Kotlin, Scala](#java-kotlin-scala)
 1. [Non-JVM languages](#non-jvm-languages)
+    1. [Initial setup](#initial-setup)
     1. [Python](#python)
         1. [Project structure](#python-project-structure)
         1. [Enable code completion](#enable-code-completion-for-python)
