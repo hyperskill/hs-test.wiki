@@ -26,11 +26,13 @@ After creating a EduTools project, you need to change `build.gradle` and `settin
 
 ### Project structure
 
-In case of `Python`, you don't need `src` folder - you can just place one or multiple Python files right in the root of the stage. It will be the initial template for the project. You can also create various deeper folders, for example `data` and place some Python files there. They can be imported using standard Python's importing process: `import data.file1`.
+In case of `Python`, you don't need `src` folder - you can just place one or multiple `.py` files right in the root of the stage. It will be the initial template for the project. You can also create various deeper folders, for example `data` and place some Python files there. They can be imported using standard Python's importing process: `import data.file1`.
 
-If you want to install some additional dependencies that users should be able to use in their solution, you should create `requirements.txt` in the root of the project, in the same folder where `build.gradle` is located.
+If you want to install some additional dependencies that users should be able to use in their solution, you should create `requirements.txt` in the root of the project, in the same folder where `build.gradle` is located. But just remember that with additional dependencies users will not be able to solve the project in a web-interface on Hyperskill.
 
 After creating tests and Python solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+
+**Note**: To run tests properly, you need the command `python` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
 
 You should end up with the following file project structure:
 
@@ -58,6 +60,72 @@ You can choose already existing Python interpreter. However, if you want to use 
 
 Usually, the initial template for Python projects is just one line:
 
+```python
+print('Hello, Wolrd!')
 ```
-# write your code here
+
+## JavaScript
+
+### Initial setup
+
+In case of `JavaScript`, you don't need `src` folder - you can just place one or multiple `.js` files right in the root of the stage. It will be the initial template for the project.
+
+You should create dependencies file named `package.json` in the root of the project with the following content:
+```json
+{
+  "devDependencies": {
+    "sync-input": "https://github.com/hyperskill/sync-input/archive/release.tar.gz"
+  }
+}
+```
+
+The reason for this dependency is that `NodeJS` doesn't have `input()` command like Python or `System.in` like Java, so this dependency adds support for such functionality. There's [separate repository](https://github.com/hyperskill/sync-input/) for this dependency, it's tiny dependency.
+
+You can add additional dependencies here if you want the users to be able to use them in their solution, just remember that with additional dependencies users will not be able to solve the project in a web-interface on Hyperskill since only `sync-input` is installed there. 
+
+After creating this file, IDEA will suggest you to run `npm install`, you should do that.
+
+<img src="https://sun9-49.userapi.com/impg/9Lku5eT9qCaFf66UIW_CtMXCoRcypsih1G9O2g/73Bxz3M4GW4.jpg?size=948x223&quality=96&sign=bce7bcc30bf75857e9c7296e27fb7e92&type=album" width="400">
+
+After creating tests and JavaScrint solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+
+**Note**: To run tests properly, you need the command `node` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
+
+After all of that, you should end up with the following file structure:
+
+<img src="https://sun9-21.userapi.com/impg/nIuejkJlaS65I7FnYZmJbipr2kj3Wq8abGBjHg/ujNyu8XVZlE.jpg?size=1261x874&quality=96&sign=cbd9d9a3229456ebdf8336a69adc0dc5&type=album" width="700">
+
+### File templates
+
+You can create the initial file with the following content. Since `sync-input` is an additional dependency, you can leave the comment explaining what it's doing and how to use it. You can remove the line `// You will need this in the following stages` if the user is required to input some data already in the first stage.
+
+```js
+// Use "input()" to input a line from the user
+// Use "input(str)" to print some text before requesting input
+// You will need this in the following stages
+const input = require('sync-input')
+
+console.log("Hello, World!")
+```
+
+## Bash
+
+### Initial setup
+
+In case of `Bash`, you don't need `src` folder - you can just place `.sh` files right in the root of the stage. It will be the initial template for the project.
+
+After creating tests and Bash solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+
+**Note**: To run tests properly, you need the command `bash` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution. If you're on Windows, you need `WSL2` to be installed. However, users that will try to solve the project don't need to meet such requirements because when completing such Bash project on Hyperskill, EduTools will send the solution to be checked on Hyperskill side. But for development, you need to have `bash` locally.
+
+After that, you should end up with the following file structure:
+
+<img src="https://sun9-35.userapi.com/impg/gdjqScb9vKMeLvB0i5CvSHTVZJlshftWcNDRuw/rX5ODul-BdE.jpg?size=1256x796&quality=96&sign=fef07c829cf2c0d39f90fbf775b61bda&type=album" width="700">
+
+### File templates
+
+You can create the initial file with the following content:
+
+```sh
+echo Hello, World!
 ```
