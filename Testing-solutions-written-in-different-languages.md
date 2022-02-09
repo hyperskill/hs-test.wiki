@@ -1,3 +1,18 @@
+# Table of contents
+1. [JVM languages](#jvm-languages)
+    1. [Java, Kotlin, Scala](#java-kotlin-scala)
+1. [Non-JVM languages](#non-jvm-languages)
+    1. [Python](#python)
+        1. [Project structure](#python-project-structure)
+        1. [Enable code completion](#enable-code-completion-for-python)
+        1. [File templates](#python-file-templates)
+    1. [JavaScript](#javascript)
+        1. [Project structure](#javascript-project-structure)
+        1. [File templates](#javascript-file-templates)
+    1. [Bash](#bash)
+        1. [Project structure](#bash-project-structure)
+        1. [File templates](#bash-file-templates)
+
 The `hs-test` library supports testing solutions written in different languages. Let's discuss how to create them.
 
 **Important**: At the moment, it is impossible to open 
@@ -24,7 +39,7 @@ After creating a EduTools project, you need to change `build.gradle` and `settin
 
 ## Python
 
-### Project structure
+### Python project structure
 
 In case of `Python`, you don't need `src` folder - you can just place one or multiple `.py` files right in the root of the stage. It will be the initial template for the project. You can also create various deeper folders, for example `data` and place some Python files there. They can be imported using standard Python's importing process: `import data.file1`.
 
@@ -38,7 +53,7 @@ You should end up with the following file project structure:
 
 <img src="https://sun9-10.userapi.com/impg/Jzqyw_10HCZ9qKLhTFVKE9bkj3HJ2hTjNGED_Q/YRA0WPAvhPI.jpg?size=1237x801&quality=96&sign=7c8ae66d47795a741ddea1e17de0a350&type=album" width="700">
 
-### Enable code completion
+### Enable code completion for Python
 
 First time, you will see `No Python interpreter configured for this module` error. For Python code completion to work, do the following steps:
 
@@ -56,7 +71,7 @@ You can choose already existing Python interpreter. However, if you want to use 
 <img src="https://sun9-38.userapi.com/impg/fUvOOTpi6FtWdNwDvDu3RLVrFuCesViGqk5nDw/VaHcTs8GG2g.jpg?size=2147x1742&quality=96&sign=bc2a67f57cc1d1052ccf54e3e9a3a083&type=album" width="700">
 
 
-### File templates
+### Python file templates
 
 Usually, the initial template for Python projects is just one line:
 
@@ -66,7 +81,7 @@ print('Hello, Wolrd!')
 
 ## JavaScript
 
-### Initial setup
+### JavaScript project structure
 
 In case of `JavaScript`, you don't need `src` folder - you can just place one or multiple `.js` files right in the root of the stage. It will be the initial template for the project.
 
@@ -95,7 +110,7 @@ After all of that, you should end up with the following file structure:
 
 <img src="https://sun9-21.userapi.com/impg/nIuejkJlaS65I7FnYZmJbipr2kj3Wq8abGBjHg/ujNyu8XVZlE.jpg?size=1261x874&quality=96&sign=cbd9d9a3229456ebdf8336a69adc0dc5&type=album" width="700">
 
-### File templates
+### JavaScript file templates
 
 You can create the initial file with the following content. Since `sync-input` is an additional dependency, you can leave the comment explaining what it's doing and how to use it. You can remove the line `// You will need this in the following stages` if the user is required to input some data already in the first stage.
 
@@ -110,7 +125,7 @@ console.log("Hello, World!")
 
 ## Bash
 
-### Initial setup
+### Bash project structure
 
 In case of `Bash`, you don't need `src` folder - you can just place `.sh` files right in the root of the stage. It will be the initial template for the project.
 
@@ -122,7 +137,7 @@ After that, you should end up with the following file structure:
 
 <img src="https://sun9-35.userapi.com/impg/gdjqScb9vKMeLvB0i5CvSHTVZJlshftWcNDRuw/rX5ODul-BdE.jpg?size=1256x796&quality=96&sign=fef07c829cf2c0d39f90fbf775b61bda&type=album" width="700">
 
-### File templates
+### Bash file templates
 
 You can create the initial file with the following content:
 
