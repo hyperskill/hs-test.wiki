@@ -22,7 +22,7 @@ This document is divided into the following sections:
 0. **[Presentation error](https://github.com/hyperskill/hs-test/wiki/Presentation-error)**
 0. **[Checking JSON](https://github.com/hyperskill/hs-test/wiki/Checking-JSON)**
 0. **[Testing solution written in different languages](https://github.com/hyperskill/hs-test/wiki/Testing-solutions-written-in-different-languages)**
-0. **[Creating problems based on hs-test](https://github.com/hyperskill/hs-test/wiki/Creating-problems-based-on-hs-test)**
+0. **[Creating Hyperskill problems based on hs-test](https://github.com/hyperskill/hs-test/wiki/Creating-Hyperskill-problems)**
 0. **[Testing Java Swing applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Swing-applications)**
 0. **[Testing Java Spring applications](https://github.com/hyperskill/hs-test/wiki/Testing-Java-Spring-applications)**
 0. **[Initial setup for JavaScript](https://github.com/hyperskill/hs-test/wiki/Initial-setup-for-JavaScript)**
