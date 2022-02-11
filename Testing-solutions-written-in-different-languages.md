@@ -7,6 +7,9 @@
         1. [Project structure](#python-project-structure)
         1. [Enable code completion](#enable-code-completion-for-python)
         1. [File templates](#python-file-templates)
+    1. [Go](#go)
+        1. [Project structure](#go-project-structure)
+        1. [File templates](#go-file-templates)
     1. [JavaScript](#javascript)
         1. [Project structure](#javascript-project-structure)
         1. [File templates](#javascript-file-templates)
@@ -78,6 +81,32 @@ Usually, the initial template for Python projects is just one line:
 
 ```python
 print('Hello, Wolrd!')
+```
+
+## Go
+
+### Go project structure
+
+In case of `Go`, you don't need `src` folder - you can just place `.go` files right in the root of the stage. It will be the initial template for the project.
+
+After creating tests and Go solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+
+**Note**: To run tests properly, you need the command `bash` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
+
+After that, you should end up with the following file structure:
+
+<img src="https://sun9-86.userapi.com/impg/FyFet6NkUpat1BF7warN69v-v9q16wScJfugGw/Gj2fc1GhigI.jpg?size=1609x803&quality=96&sign=614631bd0a330fd6574e992bed752067&type=album" width="700">
+
+### Go file templates
+
+You can create the initial file with the following content:
+
+```go
+package main
+
+func main() {
+	// write your code here
+}
 ```
 
 ## JavaScript
