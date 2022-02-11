@@ -91,7 +91,7 @@ In case of `Go`, you don't need `src` folder - you can just place `.go` files ri
 
 After creating tests and Go solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
 
-**Note**: To run tests properly, you need the command `bash` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
+**Note**: To run tests properly, you need the command `go` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
 
 After that, you should end up with the following file structure:
 
