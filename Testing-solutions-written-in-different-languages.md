@@ -105,7 +105,7 @@ You can create the initial file with the following content:
 package main
 
 func main() {
-	// write your code here
+    // write your code here
 }
 ```
 
