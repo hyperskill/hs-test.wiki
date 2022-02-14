@@ -33,7 +33,7 @@ So, to summarize:
     1. Consider all restrictions if you want the solution to be solved in web-interface and in IDE.
     2. No restrictions if you want the solution to be solved only in IDE.
 
-2. Tests written in `Java/Kotlin` and solution in `Go/Bash/JavaScript/Python` is tested remotely no matter what, consider all restrictions .
+2. Tests written in `Java/Kotlin` and solution in `Go/Bash/JavaScript/Python`
     1. Consider all restrictions if you want the solution to be solved in web-interface and in IDE.
     2. Consider all restrictions (except point 3) if you want the solution to be solved only in IDE.
 
