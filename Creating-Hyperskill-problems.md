@@ -16,11 +16,26 @@ You can create several problems in within a EduTools project.
 ### Requirements
 
 If you want your solution to be solvable in the web-interface, there are some requirements you have to follow:
+
 1. Tests and solution should not connect to the internet since they are run inside an isolated environment. However, you can host the server on `localhost` and solution can connect to it.
 2. Tests and solution should not use additional libraries not included in the standard library. You can ask Hyperskill team for including some libraries to be installed inside an isolated environment.
 
     1. If tests are written in `Java` or `Kotlin`, you can use `GSON` library since `hs-test` uses it also.
     2. If you are writing a `Spring Boot` problem, you can use the following [dependencies](https://github.com/StepicOrg/epicbox-images/blob/master/epicbox-hyperskill/gradle-spring/checker/sandbox/files/build.gradle#L28-L35) in your problem.
+
+3. Solution should have only 1 visible file, other solution files (if they exist) should be hidden since Hyperskill frontend only supports editing one file, not many.
+
+**Important:** If the language of tests doesn't match with the language of the solution (consider that all JVM languages are the same language) then it will be tested on Hyperskill side even if it is opened locally in the IDE with the EduTools plugin. Therefore, all the requirements above (except point 3) should be considered even if you plan the problem to be solved in the IDE only.
+
+So, to summarize:
+
+1. Tests written in `Java/Koltin` and solution in `Java/Kotlin/Scala` 
+    1. Consider all restrictions if you want the solution to be solved in web-interface and in IDE.
+    2. No restrictions if you want the solution to be solved only in IDE.
+
+2. Tests written in `Java/Kotlin` and solution in `Go/Bash/JavaScript/Python` is tested remotely no matter what, consider all restrictions .
+    1. Consider all restrictions if you want the solution to be solved in web-interface and in IDE.
+    2. Consider all restrictions (except point 3) if you want the solution to be solved only in IDE.
 
 ### Example
 
