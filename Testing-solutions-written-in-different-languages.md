@@ -19,8 +19,6 @@
 
 The `hs-test` library supports testing solutions written in different languages. Let's discuss how to create them.
 
-**Important**: At the moment, it is impossible to open 
-
 # JVM languages
 
 ## Java, Kotlin, Scala
@@ -40,6 +38,8 @@ When creating a project with a solution intended to be in a non-JVM language, yo
 The reason you have to choose `Type: Hyperskill Java` is that in this case EduTools plugin upon clicking `Check` will run Java/Kotlin tests locally (because it knows that it totally can check Java and Kotlin projects locally). The `hs-test` however, will see no files with extension `.java`, `.koltin` or `.scala` and will run other files based on the file extension.
 
 After creating a EduTools project, you need to change `build.gradle` and `settings.gradle` according to the [tests template](https://github.com/hyperskill/hs-test/wiki/Initial-setup#tests-template) and following sections. This will ensure that Java/Kotlin tests will run correctly.
+
+**Important**: At the moment, it is impossible to open Stepik lessons in IDE with tests written in Java/Kotlin and with a solution in non-JVM language. So, do not delete the folder with a project after you have uploaded in to Stepik. You should use this folder to apply subsequent changes to the tests and descriptions when you wish to do such changes. If you delete such folder, you will no longer be able to update tests in the project. For the support opening such Stepik lessons in EduTools see issue [EDU-4878](https://youtrack.jetbrains.com/issue/EDU-4878).
 
 ## Python
 
