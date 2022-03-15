@@ -491,7 +491,7 @@ Use `.isInBackground()` to check if the program is executing in the background o
 
 If the tested program executes in the background, `.startInBackground(...)` call and any `.execute(...)` call will return immediately and return an empty string. The only way to retrieve the user's program output is to call `.getOutput()` method which will return the output that was collected since the previous `.getOutput()` call.
 
-You can use `.getOutput()` call if the program not in the background also. If will return output that was printed since the last `.execute(...)` call. It might not be empty because the user's program can print some text in a separate thread. It will always be empty in case the user's program is single-threaded.
+You can use `.getOutput()` call if the program not in the background also. It will return output that was printed since the last `.execute(...)` call. It might not be empty because the user's program can print some text in a separate thread. It will always be empty in case the user's program is single-threaded.
 
 If the user's program is running in the background and not waiting for the input, any `.execute(...)` call will fail the testing and `hs-test` library will blame the test author for such an outcome. To be sure that the user's program waits for the output use the `.isWaitingInput()` method. Alternatively, you can use `.stopBackground()` and `.goBackground()` calls consecutively.
 
