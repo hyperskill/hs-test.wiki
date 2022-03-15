@@ -748,9 +748,9 @@ public class TestUserProgram extends StageTest<String> {
 
 # Dynamic input
 
-`Dynamic input` is an older approach to write such tests with dynamically generated input.
+`Dynamic input` is an older approach to write such tests with dynamically generated input. Note, that approach described above is called `Dynamic method`, you should use it to wrie tests.
 
-It is now ***deprecated***. So, don't write the tests using the methods described below, use this information just to understand the tests that were written in such a way.
+`Dynamic input` is now ***deprecated***. So, don't write the tests using the methods described below, use this information just to understand the tests that were written in such a way.
 
 Dynamic input is based on a set of dynamic functions that are called in the process of the user's program execution. When the user's program asks for input and there is no input left, the next dynamic function is called to which the output the program has printed from the previous dynamic function call is passed.
 
