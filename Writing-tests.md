@@ -417,7 +417,7 @@ We consider ways to extract output from the program that runs in the background 
 
 ### Executing tested program
 
-After returning from the `.start(...)` method you need to generate input for the user's program and pass it to the program using the `.execute(...)` method. As the `.start(...)` method, the `.execute(...)` method will pause test execution and continue the user's program until it runs out of input. After that, the user's program will be paused and the execution of the test resumes. The `.execute(...)` method will return output that the user's program was printed in this period.
+After returning from the `.start(...)` method you need to generate input for the user's program and pass it to the program using the `.execute(...)` method. As the `.start(...)` method, the `.execute(...)` method will pause test execution and continue the user's program until it runs out of input. After that, the user's program will be paused and the execution of the test resumes. The `.execute(...)` method will return output that the user's program has printed in this period.
 
 Additionally, `.start(...)` and `.execute(...)` methods will return output not only in case the user's program requests additional input, but also in case of finishing the user's program. If case of additional `.execute(...)` call on this tested program the execution will immediately fail and the user will see feedback `Program is finished too early. Additional input request was expected`.
 
