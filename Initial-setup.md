@@ -246,7 +246,8 @@ subprojects {
 
     repositories {
         mavenCentral()
-        maven { url "https://jitpack.io" }
+        maven { url 'https://packages.jetbrains.team/maven/p/academy/hyperskill-hspc' }
+        maven { url 'https://jitpack.io' }
     }
 
     dependencies {
@@ -334,7 +335,8 @@ subprojects {
 
     repositories {
         mavenCentral()
-        maven { url "https://jitpack.io" }
+        maven { url 'https://packages.jetbrains.team/maven/p/academy/hyperskill-hspc' }
+        maven { url 'https://jitpack.io' }
     }
 
     dependencies {
@@ -398,6 +400,7 @@ subprojects {
 
     repositories {
         mavenCentral()
+        maven { url 'https://packages.jetbrains.team/maven/p/academy/hyperskill-hspc' }
         maven { url "https://jitpack.io" }
     }
 
@@ -468,6 +471,7 @@ Here's `settings.gradle` you should use in your project:
 ```groovy
 buildscript {
     repositories {
+        maven { url 'https://packages.jetbrains.team/maven/p/academy/hyperskill-hspc' }
         maven { url 'https://jitpack.io' }
     }
 
