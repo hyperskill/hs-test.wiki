@@ -85,7 +85,7 @@ If you see the addition `(excluded)` near your files, you should right-click on 
 
 <img src="https://sun2-4.userapi.com/P4_M8ZkR2S6ptVKQqa4V09LXkv7SKQ96rn_X_w/9gCFLukZu6s.jpg" width="700">
 
-After all, to publish problems on Stepik do a right-click on the icon with 4 empty squares and select `Course Creator -> Upload Hyperskill Lesson on Stepik`
+After all, to publish problems on Cogniterra do a right-click on the icon with 4 empty squares and select `Course Creator -> Upload Hyperskill Lesson on Cogniterra`
 
 <img src="https://sun2-3.userapi.com/VbkJH2uY_gRuyIN0o1mbjhyy3ggUTbbyrlLL5A/j-PeqNw1eNQ.jpg" width="700">
 
