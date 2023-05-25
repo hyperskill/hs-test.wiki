@@ -11,13 +11,13 @@
 
 # First time
 
-You are not limited to using the EduTools plugin when creating tests for a project (you can just create a regular IntelliJ IDEA project), but with the EduTools plugin, it may be more convenient.
+You are not limited to using the JetBrains Academy plugin when creating tests for a project (you can just create a regular IntelliJ IDEA project), but with the JetBrains Academy plugin, it may be more convenient.
 
-To create a project with the EduTools plugin, you need to [download IntelliJ IDEA Edu](https://www.jetbrains.com/education/download/). This version already contains the installed version of the EduTools plugin. If you already have a regular installation of IntelliJ IDEA installed, you can download the plugin from Marketplace.
+To create a project with the JetBrains Academy plugin, you need to [download IntelliJ IDEA](https://www.jetbrains.com/education/download/). This version already contains the installed version of the JetBrains Academy plugin. If you already have a regular installation of IntelliJ IDEA installed, you can download the plugin from Marketplace.
 
 <img src="https://sun9-21.userapi.com/YkKocXROsdPXSg6m_ICbwcpt-vOXo8MawXkcuA/qg40Xftw0_o.jpg" width="700">
 
-After that, make sure you have enabled EduTools' project creating features:
+After that, make sure you have enabled JetBrains Academy' project creating features:
 1. Click `Help` -> `Enable Course Creator Features`
 2. Click `Ctrl + Shift + A` -> `Experimental features` -> check the box next to `edu.course.hyperskill`
 
@@ -31,7 +31,7 @@ Set the title and click `Create`. It does not matter if you choose `Java` or `Ko
 
 <img src="https://sun9-19.userapi.com/AA7_2Bmz_800sCvyhfGNXtCp_Kbv4cvja656oQ/1ChsiFWJA_4.jpg" width="700">
 
-This is how your project should look like for now. Please, don't touch `.yaml` files - they are internal for the EduTools plugin.
+This is how your project should look like for now. Please, don't touch `.yaml` files - they are internal for the JetBrains Academy plugin.
 
 <img src="https://sun9-56.userapi.com/UCNiyB-Kp65mqsKEAkAdTIeYlQ161ii5eFIT6Q/ZIPDiZuNPgQ.jpg" width="700">
 
@@ -61,13 +61,13 @@ If you see `(excluded)` near your files, please right-click on this file and cli
 
 <img src="https://sun9-88.userapi.com/impg/QrXBIteRUh_PKBpvLS-gN8tsj2RIcG5rQaV_Yg/fnC2Y_soq_U.jpg?size=2202x513&quality=96&sign=6defd703b201b573a605707eafa82434&type=album" width="600">
 
-Also, if you don't want some files to be seen by a user, you can hide them. It is especially useful when you're including tests into the project, and they are added as visible files by default, so you should hide them as well. In EduTools, hidden files are displayed in gray, and visible files are displayed in black.
+Also, if you don't want some files to be seen by a user, you can hide them. It is especially useful when you're including tests into the project, and they are added as visible files by default, so you should hide them as well. In JetBrains Academy, hidden files are displayed in gray, and visible files are displayed in black.
 
 <img src="https://sun9-74.userapi.com/impg/hvHaf-ey8Sx3VF9waOACpOSdKFf_x12p1TjZqQ/8P_yXM2qjq0.jpg?size=2182x650&quality=96&sign=a873426999daa6facf137d20538b755c&type=album" width="600">
 
 You created an initial setup and ready to write tests!
 
-After you finished creating your project, you need to upload it to Stepik. To do this, please click on a project name (the one with 4 squares, not to the one with a book), and click `Course Creator` -> `Upload Hyperskill Lesson to Stepik`.
+After you finished creating your project, you need to upload it to Cogniterra. To do this, please click on a project name (the one with 4 squares, not to the one with a book), and click `Course Creator` -> `Upload Hyperskill Lesson to Cogniterra`.
 
 <img src="https://sun9-58.userapi.com/impg/eMmSpFMHZM5q6xHTcSMbfBDA0_XG-yljvceQ_Q/AJLdDy3iYhg.jpg?size=2180x1278&quality=96&sign=3b171f9b50f8e7b65d33e844cabd35cc&type=album" width="700">
 
@@ -456,13 +456,13 @@ wrapper {
 
 </details>
 
-Notice dependency `testImplementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'` - it's this `hs-test` library. This dependency points to the latest commit of the `release` branch so the EduTools plugin will download relevant version of the library every time a user starts a project. The part `configurations.all { resolutionStrategy.cacheChangingModulesFor 0, 'seconds' }` will ensure that Gradle will update the library on the user side after every commit to the `release` immediately. If you want to use the latest features (or you're just trying to fix a bug) use `master` branch. But keep in mind, that every project on Hyperskill uses `release` branch.
+Notice dependency `testImplementation 'com.github.hyperskill:hs-test:release-SNAPSHOT'` - it's this `hs-test` library. This dependency points to the latest commit of the `release` branch so the JetBrains Academy plugin will download relevant version of the library every time a user starts a project. The part `configurations.all { resolutionStrategy.cacheChangingModulesFor 0, 'seconds' }` will ensure that Gradle will update the library on the user side after every commit to the `release` immediately. If you want to use the latest features (or you're just trying to fix a bug) use `master` branch. But keep in mind, that every project on Hyperskill uses `release` branch.
 
 Notice the usage of `apply plugin: 'hyperskill'` and Java/Kotlin/Gradle version dependencies not hardcoded, but actually hidden behind variables `hs.java.version`, `java.gradle.version` e.t.c. They are defined in [hs-gradle-plugin repo](https://github.com/hyperskill/hs-gradle-plugin) and are updated there so that we don't have to update every project on Hyperskill separately in case we want to update Java/Kotlin/Gradle.
 
 ## settings.gradle file
 
-Also, you should change default `settings.gradle` generated by EduTools plugin. You can't see it when you generate new EduTools project, but it is actually there. To find it, change your project view from `Course` to `Project` and you will see `settings.gradle` here in the project.
+Also, you should change default `settings.gradle` generated by JetBrains Academy plugin. You can't see it when you generate new JetBrains Academy project, but it is actually there. To find it, change your project view from `Course` to `Project` and you will see `settings.gradle` here in the project.
 
 <img src="https://sun9-5.userapi.com/impg/agNn2kvccgWbhna-35qTObPnkyRa78xPy-JKNQ/eYg040eWN88.jpg?size=1008x979&quality=96&sign=aee68c4f17073626ca72043cd6176149&type=album" width="400">
 
