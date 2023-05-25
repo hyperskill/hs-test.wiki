@@ -31,15 +31,15 @@ In this case, the project structure and initial templates are described in [file
 
 ## Initial setup
 
-When creating a project with a solution intended to be in a non-JVM language, you still need to create the project in EduTools using `Type: Hyperskill Java`. The contents of `Description` will not be shown anywhere, so don't worry about that.
+When creating a project with a solution intended to be in a non-JVM language, you still need to create the project in JetBrains Academy using `Type: Hyperskill Java`. The contents of `Description` will not be shown anywhere, so don't worry about that.
 
 <img src="https://sun9-19.userapi.com/impg/-5N0cCSqOjcXz3DDX4MxuiJjKIR7sM90bQdvwg/60oSGysNB8Y.jpg?size=1848x1168&quality=96&sign=7cae0542c7909c9e8a511fd5974cb242&type=album" width="700">
 
-The reason you have to choose `Type: Hyperskill Java` is that in this case EduTools plugin upon clicking `Check` will run Java/Kotlin tests locally (because it knows that it totally can check Java and Kotlin projects locally). The `hs-test` however, will see no files with extension `.java`, `.koltin` or `.scala` and will run other files based on the file extension.
+The reason you have to choose `Type: Hyperskill Java` is that in this case JetBrains Academy plugin upon clicking `Check` will run Java/Kotlin tests locally (because it knows that it totally can check Java and Kotlin projects locally). The `hs-test` however, will see no files with extension `.java`, `.koltin` or `.scala` and will run other files based on the file extension.
 
-After creating a EduTools project, you need to change `build.gradle` and `settings.gradle` according to the [tests template](https://github.com/hyperskill/hs-test/wiki/Initial-setup#tests-template) and following sections. This will ensure that Java/Kotlin tests will run correctly.
+After creating a JetBrains Academy project, you need to change `build.gradle` and `settings.gradle` according to the [tests template](https://github.com/hyperskill/hs-test/wiki/Initial-setup#tests-template) and following sections. This will ensure that Java/Kotlin tests will run correctly.
 
-**Important**: At the moment, it is impossible to open Stepik lessons in IDE with tests written in Java/Kotlin and with a solution in non-JVM language. So, do not delete the folder with a project after you have uploaded in to Stepik. You should use this folder to apply subsequent changes to the tests and descriptions when you wish to do such changes. If you delete such folder, you will no longer be able to update tests in the project. For the support opening such Stepik lessons in EduTools see issue [EDU-4878](https://youtrack.jetbrains.com/issue/EDU-4878).
+**Important**: At the moment, it is impossible to open Cogniterra lessons in IDE with tests written in Java/Kotlin and with a solution in non-JVM language. So, do not delete the folder with a project after you have uploaded in to Cogniterra. You should use this folder to apply subsequent changes to the tests and descriptions when you wish to do such changes. If you delete such folder, you will no longer be able to update tests in the project. For the support opening such Cogniterra lessons in JetBrains Academy see issue [EDU-4878](https://youtrack.jetbrains.com/issue/EDU-4878).
 
 ## Python
 
@@ -49,7 +49,7 @@ In case of `Python`, you don't need `src` folder - you can just place one or mul
 
 If you want to install some additional dependencies that users should be able to use in their solution, you should create `requirements.txt` in the root of the project, in the same folder where `build.gradle` is located. But just remember that with additional dependencies users will not be able to solve the project in a web-interface on Hyperskill.
 
-After creating tests and Python solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+After creating tests and Python solution, you can test it using the button `Check` in the `Task` section of JetBrains Academy plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without JetBrains Academy plugin.
 
 **Note**: To run tests properly, you need the command `python` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
 
@@ -89,7 +89,7 @@ print('Hello, Wolrd!')
 
 In case of `Go`, you don't need `src` folder - you can just place `.go` files right in the root of the stage. It will be the initial template for the project.
 
-After creating tests and Go solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+After creating tests and Go solution, you can test it using the button `Check` in the `Task` section of JetBrains Academy plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without JetBrains Academy plugin.
 
 **Note**: To run tests properly, you need the command `go` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
 
@@ -132,7 +132,7 @@ After creating this file, IDEA will suggest you to run `npm install`, you should
 
 <img src="https://sun9-49.userapi.com/impg/9Lku5eT9qCaFf66UIW_CtMXCoRcypsih1G9O2g/73Bxz3M4GW4.jpg?size=948x223&quality=96&sign=bce7bcc30bf75857e9c7296e27fb7e92&type=album" width="400">
 
-After creating tests and JavaScrint solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+After creating tests and JavaScrint solution, you can test it using the button `Check` in the `Task` section of JetBrains Academy plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without JetBrains Academy plugin.
 
 **Note**: To run tests properly, you need the command `node` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution.
 
@@ -159,9 +159,9 @@ console.log("Hello, World!")
 
 In case of `Bash`, you don't need `src` folder - you can just place `.sh` files right in the root of the stage. It will be the initial template for the project.
 
-After creating tests and Bash solution, you can test it using the button `Check` in the `Task` section of EduTools plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without EduTools plugin.
+After creating tests and Bash solution, you can test it using the button `Check` in the `Task` section of JetBrains Academy plugin. Additionally, you can open the tests and click on the green triangle to run tests explicitly without JetBrains Academy plugin.
 
-**Note**: To run tests properly, you need the command `bash` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution. If you're on Windows, you need `WSL2` to be installed. However, users that will try to solve the project don't need to meet such requirements because when completing such Bash project on Hyperskill, EduTools will send the solution to be checked on Hyperskill side. But for development, you need to have `bash` locally.
+**Note**: To run tests properly, you need the command `bash` to be executable in the command line (in your path). `hs-test` will run exactly this command to run the user's solution. If you're on Windows, you need `WSL2` to be installed. However, users that will try to solve the project don't need to meet such requirements because when completing such Bash project on Hyperskill, JetBrains Academy will send the solution to be checked on Hyperskill side. But for development, you need to have `bash` locally.
 
 After that, you should end up with the following file structure:
 
