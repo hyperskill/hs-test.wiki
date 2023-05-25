@@ -15,7 +15,7 @@ You are not limited to using the JetBrains Academy plugin when creating tests fo
 
 To create a project with the JetBrains Academy plugin, you need to [download IntelliJ IDEA](https://www.jetbrains.com/education/download/). This version already contains the installed version of the JetBrains Academy plugin. If you already have a regular installation of IntelliJ IDEA installed, you can download the plugin from Marketplace.
 
-<img src="https://sun9-21.userapi.com/YkKocXROsdPXSg6m_ICbwcpt-vOXo8MawXkcuA/qg40Xftw0_o.jpg" width="700">
+<img src="https://github.com/hyperskill/hs-test/assets/15626004/70d1aa85-79c0-41e1-a9b5-5f3f40db7851" width="700">
 
 After that, make sure you have enabled JetBrains Academy' project creating features:
 1. Click `Help` -> `Enable Course Creator Features`
