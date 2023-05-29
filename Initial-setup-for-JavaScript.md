@@ -217,7 +217,7 @@ You are not limited to using the JetBrains Academy plugin when creating tests fo
 
 To create a project with the JetBrains Academy plugin, you need to download install it from the market. Open `Settings -> Plugins -> Marketplace -> JetBrains Academy` and install the plugin.
 
-<img src="https://sun2-3.userapi.com/wKz1JWkxJnsXzYswBYSZUTffbqYnxHvYlyTVpQ/15ARzz8NGH0.jpg" width="700">
+<img src="https://github.com/hyperskill/hs-test/assets/15626004/ebe837c5-96cb-43d3-8584-7a1bf53bb132" width="700">
 
 To create a project, you need to click `File -> Learn and Teach -> Create New Hyperskill Course`
 
