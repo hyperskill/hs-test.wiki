@@ -44,7 +44,7 @@ repositories {
     mavenCentral()
 }
 
-sourceSets.main.resources.srcDirs = ["resources"]
+sourceSets.main.resources.srcDirs = ["src/resources"]
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
