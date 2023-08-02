@@ -203,7 +203,7 @@ Below is `package.json` file that you can use that contains minimal dependencies
     "jest": "^23.6.0",
     "@types/jest": "^23.3.12",
     "hs-test-web": "https://github.com/hyperskill/hs-test-web/archive/release.tar.gz",
-    "puppeteer": "^2.0.0"
+    "puppeteer": "^21.0.0"
   },
   "scripts": {
     "test": "jest"
