@@ -37,7 +37,7 @@ dependencies {
 
 
     testImplementation "io.ktor:ktor-server-tests-jvm:$hs.ktor.version"
-    testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$hs.ktor.version"
+    testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$hs.kotlin.version"
 
     implementation "org.jetbrains.kotlin:kotlin-stdlib"
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.3.0"
