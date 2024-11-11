@@ -75,7 +75,7 @@ After you finished creating your project, you need to upload it to Cogniterra. T
 
 ## Project structure
 
-To build a project, we use `gralde`. You need to use Gradle version 7.3 or newer and Java 17. A typical project with several stages with Java/Kotlin/Scala tests looks like this:
+To build a project, we use `gralde`. You need to use Gradle version 8.5 and Java from 17 to 21. A typical project with several stages with Java/Kotlin/Scala tests looks like this:
 
 ```
 Idea_project_folder
